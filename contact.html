@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Foxvin Technologies - Let's Engineer Your Next Solution</title>
+  <meta name="description" content="Get in touch with Foxvin Technologies. Discuss your software development, POS hardware integration, AI automation, or book a live product demonstration.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  
+  <!-- Google Fonts (Mobikasa Reference: Plus Jakarta Sans & Literata Editorial Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500;1,7..72,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-grid-pattern"></div>
+
+  <!-- Dynamic Shared Header (Loaded from header.html) -->
+  <div id="header-placeholder"></div>
+
+  <!-- Page Header -->
+  <main>
+    <section class="section" style="padding: 5rem 0 2rem;">
+      <div class="container">
+        <div class="section-title-wrap" data-reveal="up" style="text-align: left; max-width: 850px; margin: 0 0 2.5rem;">
+          <div class="badge">Get in Touch</div>
+          <h1 class="hero-title">
+            Let's Build Something <span class="gradient-text"><span class="editorial-accent">Exceptional</span> Together</span>
+          </h1>
+          <p class="hero-desc">
+            Have a project in mind, need a live product walkthrough, or want to integrate our POS ecosystem into your business? Reach out to our solutions team today.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Contact Info Column -->
+          <div class="contact-info-cards" data-reveal-stagger>
+            
+            <div class="contact-info-card">
+              <div class="contact-card-icon">📍</div>
+              <div class="contact-card-text">
+                <h5>Registered Office</h5>
+                <p>Foxvin Technologies Private Limited<br>Tech Hub Avenue, Infopark Kochi, Kerala, India - 682042</p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-card-icon">✉️</div>
+              <div class="contact-card-text">
+                <h5>Email Inquiries</h5>
+                <p>
+                  Business &amp; Sales: <a href="mailto:sales@foxvin.com">sales@foxvin.com</a><br>
+                  Technical Support: <a href="mailto:support@foxvin.com">support@foxvin.com</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-card-icon">📞</div>
+              <div class="contact-card-text">
+                <h5>Direct Telephone</h5>
+                <p>
+                  Direct: <a href="tel:+919876543210">+91 98765 43210</a><br>
+                  WhatsApp: <a href="https://wa.me/919876543210" target="_blank" rel="noopener">+91 98765 43210 (Instant Chat)</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-card-icon">⏰</div>
+              <div class="contact-card-text">
+                <h5>Operating Hours</h5>
+                <p>
+                  Monday – Saturday: 9:00 AM – 7:00 PM IST<br>
+                  <span style="color: #4ade80;">● 24/7 SLA On-Call for Production Fleets &amp; POS</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- WhatsApp Action Banner -->
+            <div style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--radius-md); padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+              <div>
+                <h5 style="color: #86efac; margin-bottom: 0.25rem;">Chat Instantly on WhatsApp</h5>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Connect with our tech leads in seconds.</p>
+              </div>
+              <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="btn btn-sm" style="background: #22c55e; color: #ffffff; font-weight: 600;">Chat Now &rarr;</a>
+            </div>
+
+          </div>
+
+          <!-- Contact Form Column -->
+          <div class="contact-form-card">
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.6rem;">Send an Inquiry</h3>
+            <p style="font-size: 0.95rem; margin-bottom: 1.75rem;">Fill out the form below and an engineer will respond within 24 hours.</p>
+
+            <div class="form-alert success" id="formSuccessAlert">
+              <span style="font-size: 1.25rem;">✓</span>
+              <div>
+                <strong>Thank you!</strong> Your message has been routed to our technical solutions team. We will contact you shortly.
+              </div>
+            </div>
+
+            <form id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactFullName">Full Name *</label>
+                  <input type="text" id="contactFullName" name="fullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Business Email *</label>
+                  <input type="email" id="contactEmail" name="email" required placeholder="john@company.com">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactPhone">Phone / Mobile *</label>
+                  <input type="tel" id="contactPhone" name="phone" required placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                  <label for="contactSubject">Solution / Interest *</label>
+                  <select id="contactSubject" name="subject" required>
+                    <option value="">-- Select Your Requirement --</option>
+                    <option value="bus-ticketing">POS Enabled Bus Ticketing System</option>
+                    <option value="pay-park">Pay &amp; Park Management Application</option>
+                    <option value="seller-erp">E-Commerce Seller ERP</option>
+                    <option value="residence-app">Residence Association App</option>
+                    <option value="website">Custom Website Development</option>
+                    <option value="ecommerce">E-Commerce Development</option>
+                    <option value="mobile">Mobile App Development</option>
+                    <option value="ai">AI Automation &amp; OCR</option>
+                    <option value="pos">Custom POS Hardware &amp; Apps</option>
+                    <option value="other">General Consulting / Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactBudget">Estimated Project Budget / Fleet Scope</label>
+                <select id="contactBudget" name="budget">
+                  <option value="flexible">Flexible / Exploring Options</option>
+                  <option value="under5k">&lt; $5,000 (Small Fleet / MVP)</option>
+                  <option value="5k-15k">$5,000 – $15,000 (Standard Rollout)</option>
+                  <option value="15k-50k">$15,000 – $50,000 (Commercial Scale)</option>
+                  <option value="50k+">$50,000+ (State Enterprise / Multi-Depot)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage">Project Details / Message *</label>
+                <textarea id="contactMessage" name="message" required placeholder="Please provide details about your current operations, expected timelines, or hardware requirements..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.05rem; padding: 1rem;">
+                Submit Inquiry &rarr;
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Map & Physical Presence Section -->
+    <section class="section" style="padding-top: 2rem;">
+      <div class="container">
+        <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 2.5rem; text-align: center;">
+          <div class="badge badge-blue">Global Delivery &amp; Regional Support</div>
+          <h3 style="margin-bottom: 0.75rem;">Serving Clients Across India &amp; Worldwide</h3>
+          <p style="max-width: 650px; margin: 0 auto 1.5rem; font-size: 0.95rem;">
+            With on-site hardware provisioning for transport depots and remote deployment pipelines across cloud infrastructure, Foxvin operates globally.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; color: var(--text-muted); font-size: 0.9rem;">
+            <div>🏢 <strong>Kochi HQ:</strong> Infopark Core R&amp;D Center</div>
+            <div>🚚 <strong>Hardware Depots:</strong> Pan-India POS Dispatch &amp; Replacements</div>
+            <div>☁️ <strong>Cloud Infrastructure:</strong> AWS Mumbai, Singapore &amp; Frankfurt</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Shared Footer & Modals (Loaded from footer.html) -->
+  <div id="footer-placeholder"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

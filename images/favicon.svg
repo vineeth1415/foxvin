@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#0b1329"/>
+  <path d="M14 18L32 30L50 18L44 46L32 52L20 46L14 18Z" fill="url(#foxGrad)"/>
+  <path d="M32 30L26 40L32 45L38 40L32 30Z" fill="#ffffff" fill-opacity="0.9"/>
+  <path d="M20 22L32 30L26 36L17 28L20 22Z" fill="#ea580c"/>
+  <path d="M44 22L32 30L38 36L47 28L44 22Z" fill="#ff7a18"/>
+  <defs>
+    <linearGradient id="foxGrad" x1="14" y1="18" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff7a18"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+</svg>

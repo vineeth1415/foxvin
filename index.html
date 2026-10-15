@@ -1,971 +1,1318 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Foxvin Technologies | Leading IT, Web, POS & AI Automation Solutions</title>
-  <meta name="description" content="Foxvin Technologies builds high-performance Websites, E-Commerce, Mobile Apps, AI Automation, and Enterprise POS solutions including Smart Bus Ticketing, Pay & Park, Seller ERP, and Residence Association apps.">
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  
-  <!-- Google Fonts (Mobikasa Reference: Plus Jakarta Sans & Literata Editorial Serif) -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foxvin Technologies | AI, Web & Mobile Engineering | Enterprise Digital Transformation</title>
+  <meta name="description"
+    content="Foxvin Technologies provides AI, bespoke web & mobile engineering, and proprietary IoT hardware solutions backed by certified enterprise experts and proven real results." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500;1,7..72,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="css/style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF5E00',
+              hover: '#E05300',
+              subtle: '#FFF5EF',
+              navy: '#0B1120',
+              dark: '#070C18',
+              slate: '#1E293B',
+              border: '#E2E8F0',
+              bglight: '#F8FAFC'
+            }
+          },
+          fontFamily: {
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Elsner style marquee animation */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: 200%;
+      animation: marquee 30s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
 </head>
-<body>
-  <div class="bg-grid-pattern"></div>
 
-  <!-- Dynamic Shared Header (Loaded from header.html) -->
-  <div id="header-placeholder"></div>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-orange-500 selection:text-white">
 
-  <!-- Hero Section -->
-  <main>
-    <section class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-content" data-reveal="up">
-          <span class="mbk-we-offer-badge">360° IT &amp; POS SOLUTIONS</span>
-          <h1 class="hero-title">
-            Engineering Products<br>
-            <span class="editorial-accent">That Drive Enterprise Growth</span>
+  <?php include 'includes/header.php'; ?>
+
+  <!-- HERO SECTION (Exact Elsner Layout: Video/Tech Backdrop, Eyebrow, H1, Clutch Widget, Two CTAs) -->
+  <section class="relative bg-brand-navy text-white overflow-hidden pt-20 pb-24 border-b border-slate-800" id="hero">
+    <!-- Ambient Tech Glow -->
+    <div
+      class="absolute -top-40 right-0 w-[600px] h-[600px] bg-brand-orange/15 rounded-full blur-[130px] pointer-events-none">
+    </div>
+    <div
+      class="absolute bottom-0 left-10 w-[450px] h-[450px] bg-blue-600/10 rounded-full blur-[110px] pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Content -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div
+            class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full self-start backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
+            <span class="text-xs font-semibold tracking-wide text-orange-200 uppercase">AI & Digital Growth
+              Partner</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+            AI-Driven <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-orange-400 to-amber-300">eCommerce,
+              Web & IoT</span> Solutions That Deliver Measurable Growth
           </h1>
-          <p class="hero-desc">
-            Foxvin delivers mission-critical technology solutions — from modern high-traffic websites, mobile apps, and autonomous AI pipelines, to specialized hardware-integrated POS devices and cloud ERPs.
+
+          <p class="text-lg text-slate-300 max-w-2xl leading-relaxed">
+            We design, build, and scale intelligent digital systems and rugged connected hardware that help enterprises
+            simplify complexities, improve customer experiences, and drive real business outcomes.
           </p>
 
-          <div class="hero-buttons">
-            <a href="products.html" class="mbk-btn mbk-btn-primary">
-              <span class="roll-window">
-                <span class="roll-line">Explore Solutions</span>
-                <span class="roll-line roll-copy" aria-hidden="true">Explore Solutions</span>
-              </span>
-              <span class="roll-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+          <!-- Dual CTAs (Elsner Style) -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#quote-form"
+              class="inline-flex items-center gap-3 bg-brand-orange hover:bg-brand-hover text-white text-sm sm:text-base font-bold pl-6 pr-2.5 py-3 rounded-full shadow-xl shadow-orange-500/30 transition-all hover:scale-[1.02]">
+              <span>Get a Free Growth Audit</span>
+              <span class="w-8 h-8 rounded-full bg-white text-brand-orange flex items-center justify-center shrink-0">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
               </span>
             </a>
-            <a href="contact.html" class="mbk-btn mbk-btn-secondary">
-              <span class="roll-window">
-                <span class="roll-line">Schedule Consultation</span>
-                <span class="roll-line roll-copy" aria-hidden="true">Schedule Consultation</span>
-              </span>
-              <span class="roll-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
-              </span>
+            <a href="case-studies.html"
+              class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm sm:text-base font-semibold px-6 py-3.5 rounded-full transition-all">
+              <span>VIEW CASE STUDIES</span>
             </a>
           </div>
 
-          <div class="mbk-client-proof">
-            <div class="proof-stat-wrap">
-              <strong class="proof-number">120<span>+</span></strong>
-              <div class="proof-portraits" aria-hidden="true">
-                <span class="proof-face face-1" title="Transit Operators"></span>
-                <span class="proof-face face-2" title="Retail Enterprises"></span>
-                <span class="proof-face face-3" title="Corporate Portals"></span>
-                <span class="proof-face face-4" title="AI Workflows"></span>
-              </div>
+          <!-- Clutch & GoodFirms Rating Bar with Reviewer Avatars (Elsner Signature Feature) -->
+          <div class="flex items-center gap-4 pt-4 border-t border-white/10 max-w-lg">
+            <!-- Overlapping Avatars -->
+            <div class="flex -space-x-2.5 overflow-hidden">
+              <img class="inline-block h-10 w-10 rounded-full ring-2 ring-brand-navy object-cover"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop"
+                alt="Client Avatar 1">
+              <img class="inline-block h-10 w-10 rounded-full ring-2 ring-brand-navy object-cover"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
+                alt="Client Avatar 2">
+              <img class="inline-block h-10 w-10 rounded-full ring-2 ring-brand-navy object-cover"
+                src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop"
+                alt="Client Avatar 3">
+              <img class="inline-block h-10 w-10 rounded-full ring-2 ring-brand-navy object-cover"
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop"
+                alt="Client Avatar 4">
+              <img class="inline-block h-10 w-10 rounded-full ring-2 ring-brand-navy object-cover"
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop"
+                alt="Client Avatar 5">
             </div>
-            <div class="proof-text-wrap">
-              <span class="proof-label">Enterprises Powered Across India &amp; Global</span>
-              <div class="proof-substats">
-                <span>● 500K+ Daily POS Taps</span>
-                <span>● 99.9% Production SLA</span>
+
+            <div class="flex flex-col">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-white text-sm">4.8 / 5</span>
+                <span class="text-amber-400 text-xs">★★★★★</span>
               </div>
+              <span class="text-[11px] text-slate-400 font-medium">Verified Reviews on Clutch & GoodFirms</span>
             </div>
           </div>
+
         </div>
 
-        <div class="hero-visual" data-reveal="up">
-          <div class="floating-tag floating-tag-top">
-            <span>⚡ Smart Bus POS Live</span>
-          </div>
-
-          <div class="hero-stage-console">
-            <!-- Console Top Header -->
-            <div class="stage-top-bar">
-              <div class="stage-status-indicator">
-                <span>● LIVE SYSTEM ARCHITECTURE</span>
+        <!-- Right Hero Visual Card -->
+        <!-- <div class="lg:col-span-5">
+          <div
+            class="bg-gradient-to-br from-slate-900/90 to-slate-800/90 rounded-3xl border border-slate-700/80 p-7 shadow-2xl backdrop-blur-xl relative">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-700/80">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                <span class="font-mono text-xs text-slate-300 font-semibold tracking-wider">FOXVIN CLOUD
+                  TELEMETRY</span>
               </div>
-              <div class="stage-latency-chip">
-                <span>LATENCY: 14MS • 24/7 SLA</span>
+              <span
+                class="text-[11px] bg-brand-orange/20 text-brand-orange border border-brand-orange/30 px-2.5 py-0.5 rounded-full font-mono font-bold">ACTIVE
+                CLUSTER</span>
+            </div>
+
+            <div class="py-6 space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
+                  <div class="text-xs text-slate-400">Connected Terminals</div>
+                  <div class="text-2xl font-extrabold text-white font-heading mt-0.5">85,420<span
+                      class="text-brand-orange text-sm font-normal">+</span></div>
+                  <div class="text-[10px] text-emerald-400 flex items-center gap-0.5 mt-1 font-medium">
+                    <span class="material-symbols-outlined text-[13px]">arrow_upward</span> 99.98% Sync uptime
+                  </div>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
+                  <div class="text-xs text-slate-400">AI Daily Inferences</div>
+                  <div class="text-2xl font-extrabold text-white font-heading mt-0.5">14.8M<span
+                      class="text-brand-orange text-sm font-normal">/day</span></div>
+                  <div class="text-[10px] text-slate-300 flex items-center gap-0.5 mt-1 font-medium">
+                    <span class="material-symbols-outlined text-[13px]">bolt</span> &lt;18ms edge latency
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Preview Strip in Card -->
+        <!-- <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-4">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="text-slate-300 font-bold">Flagship Production Fleet</span>
+                  <span class="text-emerald-400 font-mono text-[11px]">ALL SYSTEMS GREEN</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <a href="goneo-pos.html"
+                    class="hover:text-brand-orange flex items-center gap-1 font-semibold transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span> GoNeo POS Bus Ticketing App
+                  </a>
+                  <a href="pay-and-park.html"
+                    class="hover:text-blue-400 flex items-center gap-1 font-semibold transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span> Pay & Park Application
+                  </a>
+                </div>
               </div>
             </div>
 
-            <!-- 6 Interactive Service Tabs -->
-            <div class="stage-nav-pill-group" role="tablist">
-              <button class="stage-tab-btn active" data-tab="pos" role="tab" aria-selected="true">
-                <span class="tab-number">01</span>
-                <span class="tab-label">Bus POS Engine</span>
-              </button>
-              <button class="stage-tab-btn" data-tab="web" role="tab" aria-selected="false">
-                <span class="tab-number">02</span>
-                <span class="tab-label">Web &amp; Apps</span>
-              </button>
-              <button class="stage-tab-btn" data-tab="ai" role="tab" aria-selected="false">
-                <span class="tab-number">03</span>
-                <span class="tab-label">AI Automation</span>
-              </button>
-              <button class="stage-tab-btn" data-tab="erp" role="tab" aria-selected="false">
-                <span class="tab-number">04</span>
-                <span class="tab-label">Seller ERP</span>
-              </button>
-              <button class="stage-tab-btn" data-tab="parking" role="tab" aria-selected="false">
-                <span class="tab-number">05</span>
-                <span class="tab-label">Pay &amp; Park IoT</span>
-              </button>
-              <button class="stage-tab-btn" data-tab="cloud" role="tab" aria-selected="false">
-                <span class="tab-number">06</span>
-                <span class="tab-label">Cloud &amp; DevOps</span>
-              </button>
-            </div>
-
-            <!-- Stage Live Viewport (6 Morphing Screens) -->
-            <div class="stage-viewport">
-              <!-- Item 01: Smart Bus POS -->
-              <div class="stage-item active" data-service="pos">
-                <div class="stage-card-header">
-                  <div class="stage-badge-group">
-                    <div class="stage-service-icon">🚌</div>
-                    <div>
-                      <h3 class="stage-service-title">Smart Bus POS &amp; Transit Engine</h3>
-                      <div class="bento-tag bento-tag-live">Hardware Active</div>
-                    </div>
-                  </div>
-                </div>
-                <p class="stage-service-desc">
-                  Android POS handheld terminals featuring automated GPS stage detection, offline SQLite synchronization, and high-speed thermal printing.
-                </p>
-                <div class="stage-sim-box">
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Active Route:</span>
-                    <span class="stage-sim-val">Express Route 18 (Stage 04: Metro Station)</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Fare Calculation:</span>
-                    <span class="stage-sim-val highlight">₹25.00 • Instant NFC Tap</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Storage &amp; Sync:</span>
-                    <span class="stage-sim-val success">✓ 100% Encrypted Offline SQLite</span>
-                  </div>
-                </div>
-                <div class="stage-chips">
-                  <span class="stage-chip orange">Thermal ESC/POS</span>
-                  <span class="stage-chip">GPS Stage Algorithm</span>
-                  <span class="stage-chip">NFC / QR Scanner</span>
-                  <span class="stage-chip">EOD Settlement</span>
-                </div>
-                <a href="products.html#bus-ticketing" class="stage-action-link">
-                  Explore Conductor POS Specifications &rarr;
-                </a>
-              </div>
-
-              <!-- Item 02: Web & Mobile -->
-              <div class="stage-item" data-service="web">
-                <div class="stage-card-header">
-                  <div class="stage-badge-group">
-                    <div class="stage-service-icon">🌐</div>
-                    <div>
-                      <h3 class="stage-service-title">High-Performance Web &amp; Apps</h3>
-                      <div class="bento-tag">Next.js 14 &amp; Flutter</div>
-                    </div>
-                  </div>
-                </div>
-                <p class="stage-service-desc">
-                  Enterprise-grade web platforms and cross-platform mobile apps engineered for speed, sub-second TTFB, and flawless multi-device responsiveness.
-                </p>
-                <div class="stage-sim-box">
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Lighthouse Score:</span>
-                    <span class="stage-sim-val success">100/100 Performance &amp; SEO</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Server Rendering:</span>
-                    <span class="stage-sim-val highlight">Next.js Edge SSR &lt; 90ms TTFB</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Mobile Build:</span>
-                    <span class="stage-sim-val">iOS &amp; Android Single Codebase (Flutter)</span>
-                  </div>
-                </div>
-                <div class="stage-chips">
-                  <span class="stage-chip orange">React / Next.js</span>
-                  <span class="stage-chip">Flutter iOS &amp; Android</span>
-                  <span class="stage-chip">Headless CMS</span>
-                  <span class="stage-chip">Edge CDN</span>
-                </div>
-                <a href="services.html#web" class="stage-action-link">
-                  Explore Web &amp; Mobile Capabilities &rarr;
-                </a>
-              </div>
-
-              <!-- Item 03: AI Automation -->
-              <div class="stage-item" data-service="ai">
-                <div class="stage-card-header">
-                  <div class="stage-badge-group">
-                    <div class="stage-service-icon">🤖</div>
-                    <div>
-                      <h3 class="stage-service-title">Autonomous AI &amp; Document OCR</h3>
-                      <div class="bento-tag">LLM Agents</div>
-                    </div>
-                  </div>
-                </div>
-                <p class="stage-service-desc">
-                  Automated document parsing, custom fine-tuned LLMs, and intelligent business process automation that eliminate manual data entry.
-                </p>
-                <div class="stage-sim-box">
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">OCR Parsing:</span>
-                    <span class="stage-sim-val highlight">PDF Invoice Extracted in 380ms</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Accuracy Rate:</span>
-                    <span class="stage-sim-val success">99.6% Automated Field Match</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Downstream Task:</span>
-                    <span class="stage-sim-val">Auto-Ingested into Financial ERP</span>
-                  </div>
-                </div>
-                <div class="stage-chips">
-                  <span class="stage-chip orange">Vision OCR</span>
-                  <span class="stage-chip">Enterprise LLM Bots</span>
-                  <span class="stage-chip">Workflow Automations</span>
-                  <span class="stage-chip">JSON Schema APIs</span>
-                </div>
-                <a href="services.html#ai" class="stage-action-link">
-                  Explore AI Automation Systems &rarr;
-                </a>
-              </div>
-
-              <!-- Item 04: Seller ERP -->
-              <div class="stage-item" data-service="erp">
-                <div class="stage-card-header">
-                  <div class="stage-badge-group">
-                    <div class="stage-service-icon">📦</div>
-                    <div>
-                      <h3 class="stage-service-title">Multi-Channel Retail &amp; Seller ERP</h3>
-                      <div class="bento-tag">Multi-Platform</div>
-                    </div>
-                  </div>
-                </div>
-                <p class="stage-service-desc">
-                  Centralized multi-channel commerce command center keeping inventory, orders, and GST invoices synced across Amazon, Flipkart, and offline retail.
-                </p>
-                <div class="stage-sim-box">
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Connected Portals:</span>
-                    <span class="stage-sim-val highlight">Amazon + Flipkart + WooCommerce</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Inventory Drift:</span>
-                    <span class="stage-sim-val success">0 Mismatch • Real-Time Webhooks</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Tax Invoicing:</span>
-                    <span class="stage-sim-val">Automated GST E-Way Bill Generation</span>
-                  </div>
-                </div>
-                <div class="stage-chips">
-                  <span class="stage-chip orange">Real-Time Sync</span>
-                  <span class="stage-chip">GST Compliance</span>
-                  <span class="stage-chip">Warehouse Management</span>
-                  <span class="stage-chip">Barcode Dispatch</span>
-                </div>
-                <a href="products.html#seller-erp" class="stage-action-link">
-                  Explore Seller ERP Architecture &rarr;
-                </a>
-              </div>
-
-              <!-- Item 05: Pay & Park IoT -->
-              <div class="stage-item" data-service="parking">
-                <div class="stage-card-header">
-                  <div class="stage-badge-group">
-                    <div class="stage-service-icon">🅿️</div>
-                    <div>
-                      <h3 class="stage-service-title">Pay &amp; Park IoT Barrier System</h3>
-                      <div class="bento-tag">Hardware &amp; Cloud</div>
-                    </div>
-                  </div>
-                </div>
-                <p class="stage-service-desc">
-                  Automated vehicle parking management with hardware relay barrier control, QR barcode token dispensing, and unified cashier settlement.
-                </p>
-                <div class="stage-sim-box">
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Barrier Relay:</span>
-                    <span class="stage-sim-val success">Relay Controller Online (COM3)</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Slot Availability:</span>
-                    <span class="stage-sim-val highlight">82 / 120 Slots Active</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Ticket Issuance:</span>
-                    <span class="stage-sim-val">1.8s QR Print &amp; Barcode Validation</span>
-                  </div>
-                </div>
-                <div class="stage-chips">
-                  <span class="stage-chip orange">Barrier Relay</span>
-                  <span class="stage-chip">QR Ticket Dispenser</span>
-                  <span class="stage-chip">RFID Smart Cards</span>
-                  <span class="stage-chip">Anti-Passback</span>
-                </div>
-                <a href="products.html#pay-park" class="stage-action-link">
-                  Explore Pay &amp; Park IoT Details &rarr;
-                </a>
-              </div>
-
-              <!-- Item 06: Cloud & DevOps -->
-              <div class="stage-item" data-service="cloud">
-                <div class="stage-card-header">
-                  <div class="stage-badge-group">
-                    <div class="stage-service-icon">🛡️</div>
-                    <div>
-                      <h3 class="stage-service-title">Enterprise Cloud &amp; 24/7 SLAs</h3>
-                      <div class="bento-tag">99.9% Uptime</div>
-                    </div>
-                  </div>
-                </div>
-                <p class="stage-service-desc">
-                  Zero-downtime containerized cloud architecture, automatic failover regions, and round-the-clock enterprise production monitoring.
-                </p>
-                <div class="stage-sim-box">
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Platform SLA:</span>
-                    <span class="stage-sim-val success">99.98% Monitored Uptime</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Cluster Health:</span>
-                    <span class="stage-sim-val highlight">Kubernetes Pods 100% Healthy</span>
-                  </div>
-                  <div class="stage-sim-row">
-                    <span class="stage-sim-key">Response Guarantee:</span>
-                    <span class="stage-sim-val">&lt; 15 Minute Dedicated Escalation</span>
-                  </div>
-                </div>
-                <div class="stage-chips">
-                  <span class="stage-chip orange">Docker &amp; K8s</span>
-                  <span class="stage-chip">Zero-Downtime Deploy</span>
-                  <span class="stage-chip">Cloudflare Security</span>
-                  <span class="stage-chip">24/7 Operations</span>
-                </div>
-                <a href="services.html#cloud" class="stage-action-link">
-                  Explore Enterprise Cloud &amp; SLAs &rarr;
-                </a>
-              </div>
+            <div class="pt-4 border-t border-slate-700/80 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Architecture: Edge IoT & Cloud Native</span>
+              <a href="#quote-form"
+                class="text-brand-orange hover:text-orange-400 font-bold flex items-center gap-1 transition-colors">
+                Request Architecture Brief <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+              </a>
             </div>
           </div>
+        </div> -->
 
-          <div class="floating-tag floating-tag-bottom">
-            <span>🛡️ Cloud Secure Architecture</span>
-          </div>
-        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Mobikasa-Inspired Infinite Tech & Capabilities Marquee Ticker -->
-    <div class="tech-marquee-wrapper" aria-hidden="true">
-      <div class="tech-marquee-track">
-        <div class="marquee-content">
-          <span class="marquee-item"><span class="marquee-dot"></span> Next.js &amp; React Enterprise</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Android POS Terminal SDKs</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> AI Workflow &amp; LLM Automation</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Offline-First SQLite Sync</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Multi-Channel Seller ERP</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Smart Bus Ticketing POS</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Cloud Microservices &amp; REST APIs</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Pay &amp; Park IoT Systems</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> 24/7 Production SLA</span>
+  <!-- LOGO STRIP / TRUSTED BY CLIENTS (Elsner Style) -->
+  <section class="py-10 bg-white border-b border-slate-200 overflow-hidden" id="clients">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">
+        Trusted by Top Enterprise Brands
+      </div>
+
+      <div
+        class="flex flex-wrap items-center justify-center gap-8 sm:gap-14 opacity-70 grayscale hover:grayscale-0 transition-all">
+        <div class="flex items-center gap-2 font-heading font-extrabold text-lg text-slate-800 tracking-tight">
+          <span class="material-symbols-outlined text-brand-orange">directions_bus</span> Kitagawa India Ltd
         </div>
-        <!-- Duplicated for seamless infinite loop -->
-        <div class="marquee-content">
-          <span class="marquee-item"><span class="marquee-dot"></span> Next.js &amp; React Enterprise</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Android POS Terminal SDKs</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> AI Workflow &amp; LLM Automation</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Offline-First SQLite Sync</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Multi-Channel Seller ERP</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Smart Bus Ticketing POS</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Cloud Microservices &amp; REST APIs</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> Pay &amp; Park IoT Systems</span>
-          <span class="marquee-item"><span class="marquee-dot"></span> 24/7 Production SLA</span>
+        <div class="flex items-center gap-2 font-heading font-extrabold text-lg text-slate-800 tracking-tight">
+          <span class="material-symbols-outlined text-blue-600">apartment</span> Nexus Malls Group
+        </div>
+        <div class="flex items-center gap-2 font-heading font-extrabold text-lg text-slate-800 tracking-tight">
+          <span class="material-symbols-outlined text-emerald-600">local_shipping</span> ZATCO Tyres
+        </div>
+        <div class="flex items-center gap-2 font-heading font-extrabold text-lg text-slate-800 tracking-tight">
+          <span class="material-symbols-outlined text-purple-600">account_balance</span> Metro Bank Int
+        </div>
+        <div class="flex items-center gap-2 font-heading font-extrabold text-lg text-slate-800 tracking-tight">
+          <span class="material-symbols-outlined text-rose-600">local_mall</span> Karagiri Retail
+        </div>
+        <div class="flex items-center gap-2 font-heading font-extrabold text-lg text-slate-800 tracking-tight">
+          <span class="material-symbols-outlined text-slate-700">verified</span> ISO 9001:2015
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Mobikasa-Inspired Overlapping Solutions Stack Deck -->
-    <section class="mbk-solution-deck-section" id="solutions-deck">
-      <!-- Interactive Sticky Deck Navigation Bar -->
-      <div class="container mbk-deck-nav-container">
-        <div class="deck-nav-bar">
-          <div class="deck-nav-tag">
-            <span class="pulse-dot"></span>
-            <span>Solutions Suite</span>
-          </div>
-          <div class="deck-nav-pills" id="deckNavPills">
-            <button class="deck-pill active" data-card-index="0" aria-label="View Stack 1: Digital Platforms">
-              <span class="pill-num">01</span>
-              <span class="pill-text">Digital Platforms</span>
-            </button>
-            <button class="deck-pill" data-card-index="1" aria-label="View Stack 2: POS & Mobility">
-              <span class="pill-num">02</span>
-              <span class="pill-text">POS &amp; Mobility</span>
-            </button>
-            <button class="deck-pill" data-card-index="2" aria-label="View Stack 3: AI & Cloud">
-              <span class="pill-num">03</span>
-              <span class="pill-text">AI &amp; Cloud</span>
-            </button>
-          </div>
-          <div class="deck-scroll-hint">
-            <span class="hint-text">Scroll to swipe</span>
-            <span class="hint-arrow" aria-hidden="true">↓</span>
-          </div>
+  <!-- STATS RIBBON (Elsner #stats format: 4 Impact Numbers) -->
+  <section class="bg-brand-navy py-14 text-white border-b border-slate-800" id="stats">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div
+        class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y sm:divide-y-0 sm:divide-x divide-slate-800">
+
+        <div class="pt-4 sm:pt-0 sm:px-6">
+          <div class="font-heading font-extrabold text-4xl sm:text-5xl text-brand-orange tracking-tight">13<span
+              class="text-white">+</span></div>
+          <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mt-2">Global Deployments</div>
         </div>
-      </div>
 
-      <div class="container mbk-deck-container">
-        
-        <!-- Stack 1: Digital Solutions -->
-        <div class="mbk-stack-card stack-1" id="deck-card-0" data-card-index="0">
-          <div class="stack-top-header">
-            <div class="stack-title-col">
-              <div class="stack-badge-row">
-                <span class="mbk-we-offer-badge">WE OFFER</span>
-                <span class="stack-card-counter">STACK 01 / 03</span>
-              </div>
-              <h2>Digital Platforms &amp; Mobile Experiences</h2>
-            </div>
-            <div class="stack-action-col">
-              <p>Built to launch fast, scale effortlessly, and convert high-intent audiences with sub-second speeds and fluid design.</p>
-              <a href="services.html#web" class="mbk-btn mbk-btn-primary mbk-btn-sm">
-                <span class="roll-window">
-                  <span class="roll-line">Explore Digital Stack</span>
-                  <span class="roll-line roll-copy" aria-hidden="true">Explore Digital Stack</span>
-                </span>
-                <span class="roll-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-          <div class="stack-grid-3">
-            <div class="stack-feature-card">
-              <span class="stack-feature-icon">🌐</span>
-              <h3 class="stack-feature-title">Next.js Web Platforms</h3>
-              <p class="stack-feature-desc">Lightning-fast corporate websites, headless CMS architectures, and progressive web apps with 100/100 Lighthouse scores.</p>
-              <div class="stack-feature-tags">
-                <span class="stack-tag orange">Next.js 14 SSR</span>
-                <span class="stack-tag">React Enterprise</span>
-                <span class="stack-tag">Headless CMS</span>
-              </div>
-            </div>
-            <div class="stack-feature-card">
-              <span class="stack-feature-icon">🛒</span>
-              <h3 class="stack-feature-title">E-Commerce Architecture</h3>
-              <p class="stack-feature-desc">Custom storefronts, high-converting checkout funnels, multi-currency payment gateways, and automated stock synchronization.</p>
-              <div class="stack-feature-tags">
-                <span class="stack-tag orange">Custom Checkout</span>
-                <span class="stack-tag">Payment Gateways</span>
-                <span class="stack-tag">Multi-Vendor</span>
-              </div>
-            </div>
-            <div class="stack-feature-card">
-              <span class="stack-feature-icon">📱</span>
-              <h3 class="stack-feature-title">Cross-Platform Apps</h3>
-              <p class="stack-feature-desc">Single-codebase Flutter &amp; React Native iOS and Android apps with encrypted local SQLite and real-time push alerts.</p>
-              <div class="stack-feature-tags">
-                <span class="stack-tag orange">Flutter / RN</span>
-                <span class="stack-tag">Offline Sync</span>
-                <span class="stack-tag">Biometric Auth</span>
-              </div>
-            </div>
+        <div class="pt-4 sm:pt-0 sm:px-6">
+          <div class="font-heading font-extrabold text-4xl sm:text-5xl text-white tracking-tight">20<span
+              class="text-brand-orange">+</span></div>
+          <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mt-2">Years of Combined Tech Depth
           </div>
         </div>
 
-        <!-- Stack 2: Hardware POS & Mobility Engine (Overlaps Stack 1) -->
-        <div class="mbk-stack-card stack-2" id="deck-card-1" data-card-index="1">
-          <div class="stack-top-header">
-            <div class="stack-title-col">
-              <div class="stack-badge-row">
-                <span class="mbk-we-offer-badge">WE OFFER</span>
-                <span class="stack-card-counter orange">STACK 02 / 03</span>
-              </div>
-              <h2>Hardware POS &amp; Transit Mobility</h2>
-            </div>
-            <div class="stack-action-col">
-              <p>Turnkey Point of Sale engineering for Android handhelds, thermal printers, and smart IoT barrier transit networks.</p>
-              <a href="products.html#bus-ticketing" class="mbk-btn mbk-btn-primary mbk-btn-sm">
-                <span class="roll-window">
-                  <span class="roll-line">Explore POS Hardware</span>
-                  <span class="roll-line roll-copy" aria-hidden="true">Explore POS Hardware</span>
-                </span>
-                <span class="roll-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-          <div class="stack-grid-3">
-            <div class="stack-feature-card">
-              <span class="stack-feature-icon">🚌</span>
-              <h3 class="stack-feature-title">Smart Bus Conductor POS</h3>
-              <p class="stack-feature-desc">Android handheld terminals with automated GPS stage detection, RFID smart card taps, and rapid thermal ticket generation.</p>
-              <div class="stack-feature-tags">
-                <span class="stack-tag orange">Thermal ESC/POS</span>
-                <span class="stack-tag">GPS Auto Stage</span>
-                <span class="stack-tag">Offline First</span>
-              </div>
-            </div>
-            <div class="stack-feature-card">
-              <span class="stack-feature-icon">🅿️</span>
-              <h3 class="stack-feature-title">Smart Pay &amp; Park IoT</h3>
-              <p class="stack-feature-desc">Hardware barrier gate controllers, QR barcode token dispensing, real-time bay counting, and multi-lane toll synchronization.</p>
-              <div class="stack-feature-tags">
-                <span class="stack-tag orange">Barrier Relays</span>
-                <span class="stack-tag">QR Tickets</span>
-                <span class="stack-tag">Cashier EOD</span>
-              </div>
-            </div>
-            <div class="stack-feature-card">
-              <span class="stack-feature-icon">📟</span>
-              <h3 class="stack-feature-title">Custom POS Terminal SDKs</h3>
-              <p class="stack-feature-desc">Direct hardware driver integration for Sunmi, Telpo, and PAX devices with hardware key encryption and zero-lag printing.</p>
-              <div class="stack-feature-tags">
-                <span class="stack-tag orange">Sunmi / PAX SDK</span>
-                <span class="stack-tag">Hardware Encryption</span>
-                <span class="stack-tag">SQLite Sync</span>
-              </div>
-            </div>
+        <div class="pt-4 sm:pt-0 sm:px-6">
+          <div class="font-heading font-extrabold text-4xl sm:text-5xl text-brand-orange tracking-tight">50<span
+              class="text-white">+</span></div>
+          <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mt-2">Projects & Devices Delivered
           </div>
         </div>
 
-        <!-- Stack 3: AI Automation & Enterprise Cloud (Overlaps Stack 2) -->
-        <div class="mbk-stack-card stack-3" id="deck-card-2" data-card-index="2">
-          <div class="stack-top-header">
-            <div class="stack-title-col">
-              <div class="stack-badge-row">
-                <span class="mbk-we-offer-badge">WE OFFER</span>
-                <span class="stack-card-counter blue">STACK 03 / 03</span>
-              </div>
-              <h2>AI Automation &amp; Enterprise Cloud</h2>
-            </div>
-            <div class="stack-action-col">
-              <p>Embedded automation pipelines, multi-channel marketplace ERPs, and round-the-clock enterprise production SLAs.</p>
-              <a href="services.html#ai" class="mbk-btn mbk-btn-primary mbk-btn-sm">
-                <span class="roll-window">
-                  <span class="roll-line">Explore Automation</span>
-                  <span class="roll-line roll-copy" aria-hidden="true">Explore Automation</span>
-                </span>
-                <span class="roll-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-          <div class="stack-grid-3">
-            <div class="stack-feature-card">
-              <span class="stack-feature-icon">🤖</span>
-              <h3 class="stack-feature-title">Autonomous OCR &amp; LLM Bots</h3>
-              <p class="stack-feature-desc">Zero-touch document and invoice extraction, customized AI conversational bots, and automatic data ingestion into backend systems.</p>
-              <div class="stack-feature-tags">
-                <span class="stack-tag orange">Vision OCR</span>
-                <span class="stack-tag">LLM Agents</span>
-                <span class="stack-tag">Auto Data Pipeline</span>
-              </div>
-            </div>
-            <div class="stack-feature-card">
-              <span class="stack-feature-icon">📦</span>
-              <h3 class="stack-feature-title">Multi-Channel Seller ERP</h3>
-              <p class="stack-feature-desc">Real-time inventory synchronization across Amazon, Flipkart, WooCommerce, and offline stores with automated GST billing.</p>
-              <div class="stack-feature-tags">
-                <span class="stack-tag orange">Stock Sync</span>
-                <span class="stack-tag">GST Compliance</span>
-                <span class="stack-tag">Multi-Warehouse</span>
-              </div>
-            </div>
-            <div class="stack-feature-card">
-              <span class="stack-feature-icon">⚡</span>
-              <h3 class="stack-feature-title">24/7 Production SLAs</h3>
-              <p class="stack-feature-desc">Zero revenue downtime backed by auto-scaling Kubernetes clusters, automated failover regions, and dedicated engineers.</p>
-              <div class="stack-feature-tags">
-                <span class="stack-tag orange">99.9% Uptime</span>
-                <span class="stack-tag">Docker &amp; K8s</span>
-                <span class="stack-tag">Dedicated Support</span>
-              </div>
-            </div>
-          </div>
+        <div class="pt-4 sm:pt-0 sm:px-6">
+          <div class="font-heading font-extrabold text-4xl sm:text-5xl text-white tracking-tight">100<span
+              class="text-brand-orange">+</span></div>
+          <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mt-2">Proprietary Innovations</div>
         </div>
 
       </div>
-    </section>
+    </div>
+  </section>
 
-        <!-- Granular Capabilities Matrix -->
-    <section class="section" style="background: rgba(255, 255, 255, 0.01);">
-      <div class="container">
-        <div class="section-title-wrap" data-reveal="up" style="margin-bottom: 2.5rem;">
-          <div class="badge badge-blue">What We Deliver</div>
-          <h2 class="section-heading">Detailed <span class="editorial-accent">Service Capabilities</span></h2>
+  <!-- ELSNER SIGNATURE SECTION: CORE CAPABILITIES (Horizontal 3-Column Stack Cards 01-06) -->
+  <section class="py-24 bg-white border-b border-slate-200" id="capabilities">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <div class="text-brand-orange text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-brand-orange"></span> WHAT WE DO
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Foxvin's <span class="text-brand-orange">Core Capabilities</span>
+          </h2>
         </div>
-
-        <div class="services-grid" data-reveal-stagger>
-          <!-- Service 1 -->
-          <div class="service-card">
-            <div class="service-icon-box">🌐</div>
-            <h3 class="service-title">Website Development</h3>
-            <p class="service-desc">
-              Custom responsive web platforms, dynamic portals, and lightning-fast corporate websites built for high conversions and SEO dominance.
-            </p>
-            <div class="service-tags">
-              <span class="tag-item">React / Next.js</span>
-              <span class="tag-item">Headless CMS</span>
-              <span class="tag-item">High Security</span>
-            </div>
-            <a href="services.html#web" class="service-link">Learn More &rarr;</a>
-          </div>
-
-          <!-- Service 2 -->
-          <div class="service-card">
-            <div class="service-icon-box">🛒</div>
-            <h3 class="service-title">E-Commerce Development</h3>
-            <p class="service-desc">
-              Multi-vendor marketplaces, B2B wholesale portals, secure payment gateways, and end-to-end shopping experiences designed to maximize GMV.
-            </p>
-            <div class="service-tags">
-              <span class="tag-item">Custom Storefronts</span>
-              <span class="tag-item">Payment Gateways</span>
-              <span class="tag-item">Inventory Sync</span>
-            </div>
-            <a href="services.html#ecommerce" class="service-link">Learn More &rarr;</a>
-          </div>
-
-          <!-- Service 3 -->
-          <div class="service-card">
-            <div class="service-icon-box">📱</div>
-            <h3 class="service-title">Mobile App Development</h3>
-            <p class="service-desc">
-              Native and cross-platform iOS &amp; Android applications featuring offline-first data synchronization, intuitive UI/UX, and IoT hardware integration.
-            </p>
-            <div class="service-tags">
-              <span class="tag-item">Flutter &amp; React Native</span>
-              <span class="tag-item">Offline Mode</span>
-              <span class="tag-item">Push Alerts</span>
-            </div>
-            <a href="services.html#mobile" class="service-link">Learn More &rarr;</a>
-          </div>
-
-          <!-- Service 4 -->
-          <div class="service-card">
-            <div class="service-icon-box">⚡</div>
-            <h3 class="service-title">AI Automation</h3>
-            <p class="service-desc">
-              Harness artificial intelligence, intelligent document extraction, customized conversational agents, and automated pipeline execution to eliminate manual tasks.
-            </p>
-            <div class="service-tags">
-              <span class="tag-item">Custom LLM Bots</span>
-              <span class="tag-item">Document OCR</span>
-              <span class="tag-item">Predictive Analytics</span>
-            </div>
-            <a href="services.html#ai" class="service-link">Learn More &rarr;</a>
-          </div>
-
-          <!-- Service 5 -->
-          <div class="service-card">
-            <div class="service-icon-box">📟</div>
-            <h3 class="service-title">POS Applications Development</h3>
-            <p class="service-desc">
-              Turnkey Point of Sale (POS) engineering for Android handhelds, countertop terminals, thermal ticket printing, barcode scanning, and real-time cloud auditing.
-            </p>
-            <div class="service-tags">
-              <span class="tag-item">Android POS SDKs</span>
-              <span class="tag-item">Hardware Integration</span>
-              <span class="tag-item">Real-time Audit</span>
-            </div>
-            <a href="services.html#pos" class="service-link">Learn More &rarr;</a>
-          </div>
-
-          <!-- Service 6 / Custom Consultation -->
-          <div class="service-card" style="border-color: rgba(249, 115, 22, 0.35); background: linear-gradient(145deg, #131d33 0%, #0e1626 100%);">
-            <div class="service-icon-box" style="background: rgba(249, 115, 22, 0.2);">🚀</div>
-            <h3 class="service-title">Enterprise Custom Solutions</h3>
-            <p class="service-desc">
-              Have unique workflow constraints? Foxvin architects bespoke end-to-end architectures tailored specifically to your organizational demands.
-            </p>
-            <div class="service-tags">
-              <span class="tag-item">Cloud DevOps</span>
-              <span class="tag-item">API Architecture</span>
-              <span class="tag-item">24/7 SLA Support</span>
-            </div>
-            <a href="contact.html" class="service-link">Consult Engineers &rarr;</a>
-          </div>
-        </div>
+        <p class="text-slate-600 max-w-md text-sm leading-relaxed">
+          From modern web presences to mission-critical backend cloud platforms and rugged hardware, we engineer
+          solutions designed to handle enterprise scale and high user concurrency.
+        </p>
       </div>
-    </section>
 
-    <!-- Flagship Products Showcase -->
-    <section class="section">
-      <div class="container">
-        <div class="section-title-wrap" data-reveal="up">
-          <div class="badge">Proprietary Software</div>
-          <h2 class="section-heading">Industry-Proven <span class="editorial-accent">Turnkey</span> Products</h2>
-          <p class="section-subheading">
-            Pre-built, battle-tested software products ready for rapid deployment and white-label customization.
+      <!-- Capabilities Stack (Elsner 3-column rows per capability) -->
+      <div class="space-y-6">
+
+        <!-- Capability 01: AI & Data -->
+        <article
+          class="bg-brand-bglight border border-slate-200 rounded-3xl p-8 hover:border-brand-orange/50 hover:shadow-xl transition-all group">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-4">
+                <span
+                  class="text-4xl font-extrabold font-heading text-slate-300 group-hover:text-brand-orange transition-colors">01.</span>
+                <h3 class="text-2xl font-bold text-slate-900 font-heading">AI & Agentic AI Solutions</h3>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                As an AI engineering partner, we build clatest AI models, license plate ANPR engines, OCR
+                detection, and fine-tuned private enterprise LLMs that convert raw sensory feeds into automated
+                decisions.
+              </p>
+              <a href="services.html"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange group-hover:gap-2.5 transition-all">
+                <span>Read More</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+            <div class="lg:col-span-3 flex flex-wrap gap-2">
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">YOLOv9
+                Edge Vision</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Optical
+                OCR & ANPR</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Private
+                Enterprise LLMs</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capability 02: eCommerce & Retail -->
+        <article
+          class="bg-brand-bglight border border-slate-200 rounded-3xl p-8 hover:border-brand-orange/50 hover:shadow-xl transition-all group">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-4">
+                <span
+                  class="text-4xl font-extrabold font-heading text-slate-300 group-hover:text-brand-orange transition-colors">02.</span>
+                <h3 class="text-2xl font-bold text-slate-900 font-heading">eCommerce & Retail ERP</h3>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                If your store cannot handle high order volume or peak holiday traffic, it is a growth problem. We
+                engineer omnichannel ERP systems, headless Next.js storefronts, and automated multi-warehouse
+                reconciliations.
+              </p>
+              <a href="services.html"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange group-hover:gap-2.5 transition-all">
+                <span>Read More</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+            <div class="lg:col-span-3 flex flex-wrap gap-2">
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Multi-Channel
+                Sync</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Shopify
+                Plus / Next.js</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Automated
+                Tax Ledgers</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capability 03: Product Engineering & IoT -->
+        <article
+          class="bg-brand-bglight border border-slate-200 rounded-3xl p-8 hover:border-brand-orange/50 hover:shadow-xl transition-all group">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-4">
+                <span
+                  class="text-4xl font-extrabold font-heading text-slate-300 group-hover:text-brand-orange transition-colors">03.</span>
+                <h3 class="text-2xl font-bold text-slate-900 font-heading">Hardware & IoT Engineering</h3>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                We engineer proprietary rugged electronics, such as the GoNeo POS Series 4 handheld ticketing terminal.
+                Built-in high-speed thermal printers, NFC SAM card cryptography, 4G cellular links, and long-life
+                batteries.
+              </p>
+              <a href="goneo-pos.html"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange group-hover:gap-2.5 transition-all">
+                <span>Explore GoNeo Hardware</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+            <div class="lg:col-span-3 flex flex-wrap gap-2">
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">ARM
+                Cortex Firmware</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">EMV
+                Contactless L2</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">CAN-bus
+                Vehicle Telemetry</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capability 04: Smart Mobility & Parking -->
+        <article
+          class="bg-brand-bglight border border-slate-200 rounded-3xl p-8 hover:border-brand-orange/50 hover:shadow-xl transition-all group">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-4">
+                <span
+                  class="text-4xl font-extrabold font-heading text-slate-300 group-hover:text-brand-orange transition-colors">04.</span>
+                <h3 class="text-2xl font-bold text-slate-900 font-heading">Smart Mobility & ANPR</h3>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                Our Pay & Park suite delivers ticketless automated boom barrier control, multi-level bay space
+                indicators, and instant digital payments with 99.8% plate capture accuracy for commercial shopping malls
+                and airports.
+              </p>
+              <a href="pay-and-park.html"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange group-hover:gap-2.5 transition-all">
+                <span>Explore Pay & Park Suite</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+            <div class="lg:col-span-3 flex flex-wrap gap-2">
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Zero-Wait
+                Boom Gates</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">FASTag
+                / UPI Integration</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Dynamic
+                Wayfinding LED</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capability 05: Enterprise Mobile Apps -->
+        <article
+          class="bg-brand-bglight border border-slate-200 rounded-3xl p-8 hover:border-brand-orange/50 hover:shadow-xl transition-all group">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-4">
+                <span
+                  class="text-4xl font-extrabold font-heading text-slate-300 group-hover:text-brand-orange transition-colors">05.</span>
+                <h3 class="text-2xl font-bold text-slate-900 font-heading">Enterprise Mobile Apps</h3>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                Teams that work anywhere need software that performs everywhere. We engineer native iOS (Swift), Android
+                (Kotlin), and cross-platform Flutter applications with offline-first synchronization and biometric
+                security.
+              </p>
+              <a href="services.html"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange group-hover:gap-2.5 transition-all">
+                <span>Read More</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+            <div class="lg:col-span-3 flex flex-wrap gap-2">
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Offline
+                SQLite Sync</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">BLE
+                Scanner Pairing</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Biometric
+                Authentication</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capability 06: Cloud DevOps & Microservices -->
+        <article
+          class="bg-brand-bglight border border-slate-200 rounded-3xl p-8 hover:border-brand-orange/50 hover:shadow-xl transition-all group">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-4">
+                <span
+                  class="text-4xl font-extrabold font-heading text-slate-300 group-hover:text-brand-orange transition-colors">06.</span>
+                <h3 class="text-2xl font-bold text-slate-900 font-heading">Cloud DevOps & Scale</h3>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                Distributed Golang and Rust microservices, Kubernetes container mesh, and multi-region AWS/GCP
+                architectures. Built to process millions of real-time transactions with strict 99.99% uptime SLAs.
+              </p>
+              <a href="services.html"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange group-hover:gap-2.5 transition-all">
+                <span>Read More</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+            <div class="lg:col-span-3 flex flex-wrap gap-2">
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Kubernetes
+                & Terraform</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">gRPC
+                & WebSockets</span>
+              <span
+                class="text-[11px] font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">SOC-2
+                Compliant Cloud</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US (Elsner .why-section format) -->
+  <section class="py-24 bg-brand-bglight border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-brand-orange text-xs font-bold uppercase tracking-widest mb-2">WHY FOXVIN</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Why Choose <span class="text-brand-orange">Foxvin?</span>
+        </h2>
+        <p class="text-slate-600 text-base mt-3">
+          We help businesses simplify complexity, improve performance, and scale with confidence.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 text-brand-orange flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-2xl">speed</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Agile Sprint Delivery</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Bi-weekly interactive sprints and code drops. You see working software and hardware prototypes from sprint
+            one, with zero surprises.
           </p>
-          <span class="section-heading-line" aria-hidden="true"></span>
         </div>
 
-        <div class="products-grid" data-reveal-stagger>
-          <!-- Product 1: Bus Ticketing POS -->
-          <article class="product-card">
-            <div class="product-header-banner">
-              <div class="product-icon-large">🚌</div>
-              <span class="product-status-tag">Enterprise Ready</span>
-            </div>
-            <div class="product-body">
-              <h3>POS Enabled Bus Ticketing System</h3>
-              <p>
-                Complete ticketing platform engineered for transit operators, state corporations, and private fleets with smart Android handheld terminals and live conductor tracking.
-              </p>
-              <div class="feature-check-list">
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> GPS Stage Auto-Detection
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Offline Thermal Printing
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> QR / RFID Card Tap
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> End-of-Day Audit Report
-                </div>
-              </div>
-              <div class="product-footer">
-                <a href="products.html#bus-ticketing" class="btn btn-secondary btn-sm">View Specifications</a>
-                <button class="btn btn-primary btn-sm open-demo-modal" data-product="POS Bus Ticketing System">Request Demo</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 2: Pay & Park Application -->
-          <article class="product-card">
-            <div class="product-header-banner">
-              <div class="product-icon-large">🅿️</div>
-              <span class="product-status-tag">Smart Mobility</span>
-            </div>
-            <div class="product-body">
-              <h3>Pay &amp; Park Management Application</h3>
-              <p>
-                Eliminate parking leakage and bottlenecks with intelligent entry/exit barcode ticketing, duration-based calculation, and instant contactless payments.
-              </p>
-              <div class="feature-check-list">
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Dynamic Rate Calculation
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Real-Time Slot Occupancy
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Barcode / QR Ticket Scan
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Handheld &amp; Boom Barrier Sync
-                </div>
-              </div>
-              <div class="product-footer">
-                <a href="products.html#pay-park" class="btn btn-secondary btn-sm">View Specifications</a>
-                <button class="btn btn-primary btn-sm open-demo-modal" data-product="Pay & Park Application">Request Demo</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 3: E-commerce Seller ERP -->
-          <article class="product-card">
-            <div class="product-header-banner">
-              <div class="product-icon-large">📊</div>
-              <span class="product-status-tag">Retail ERP</span>
-            </div>
-            <div class="product-body">
-              <h3>E-Commerce Seller ERP</h3>
-              <p>
-                All-in-one ERP engine unifying multi-channel marketplace orders, warehouse fulfillment, barcode scanning, inventory sync, and automated GST billing.
-              </p>
-              <div class="feature-check-list">
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Multi-Channel Order Sync
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Barcode Warehouse Pick/Pack
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Automated Shipping Labels
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> GST Invoicing &amp; P&amp;L Analysis
-                </div>
-              </div>
-              <div class="product-footer">
-                <a href="products.html#seller-erp" class="btn btn-secondary btn-sm">View Specifications</a>
-                <button class="btn btn-primary btn-sm open-demo-modal" data-product="E-Commerce Seller ERP">Request Demo</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 4: Residence Association App -->
-          <article class="product-card">
-            <div class="product-header-banner">
-              <div class="product-icon-large">🏡</div>
-              <span class="product-status-tag">Community Tech</span>
-            </div>
-            <div class="product-body">
-              <h3>Residence Association App</h3>
-              <p>
-                Modern residential community &amp; apartment governance suite featuring gatekeeper visitor logs, automated maintenance billing, complaint tracking, and facility booking.
-              </p>
-              <div class="feature-check-list">
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Digital Visitor Pass / Guard
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Maintenance Fee Collection
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Facility Booking (Gym, Hall)
-                </div>
-                <div class="feature-check-item">
-                  <span class="check-icon">✓</span> Resident Helpdesk &amp; Voting
-                </div>
-              </div>
-              <div class="product-footer">
-                <a href="products.html#residence-app" class="btn btn-secondary btn-sm">View Specifications</a>
-                <button class="btn btn-primary btn-sm open-demo-modal" data-product="Residence Association App">Request Demo</button>
-              </div>
-            </div>
-          </article>
+        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-2xl">military_tech</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Certified Engineers</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            All systems architected by senior domain engineers certified in ISO 9001:2015, AWS Solutions Architecture,
+            and EMV Level-2 hardware.
+          </p>
         </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-2xl">lock</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">100% IP & Code Ownership</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            You own all custom source code, schematics, and design assets completely upon completion. No vendor lock-in,
+            ever.
+          </p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-2xl">support_agent</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Dedicated SLA Support</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Guaranteed response times backed by strict service level agreements and 24/7 uptime monitoring across global
+            timezones.
+          </p>
+        </div>
+
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Mobikasa-Inspired Achievements & Track Record Bento Ribbon -->
-    <section class="achievements-section" data-reveal="up">
-      <div class="container">
-        <div class="achievements-grid">
-          <!-- Card 1 -->
-          <div class="achievement-card">
-            <div class="achievement-stat" data-target="120" data-suffix="+">120+</div>
-            <div class="achievement-label">Delivered Projects</div>
-            <p class="achievement-desc">High-concurrency web platforms, mobile apps, and enterprise POS devices.</p>
+  <!-- SUCCESS STORIES / CASE STUDIES (Elsner #stories format: Tags, 3-Stat Metric Row, Headlines) -->
+  <section class="py-24 bg-white border-b border-slate-200" id="stories">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <div class="text-brand-orange text-xs font-bold uppercase tracking-widest mb-2">PROOF, NOT PROMISES</div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Success <span class="text-brand-orange">Stories</span>
+          </h2>
+        </div>
+        <a href="case-studies.html"
+          class="inline-flex items-center gap-2 text-sm font-bold text-brand-orange hover:underline">
+          <span>Explore All Case Studies</span>
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Story 1: Transit POS -->
+        <a href="case-studies.html"
+          class="bg-brand-bglight border border-slate-200 rounded-3xl p-7 hover:shadow-xl hover:border-brand-orange/40 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="bg-orange-100 text-brand-orange text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Fleet
+                Transit POS</span>
+              <span class="text-slate-400 text-xs font-medium">Public Transport</span>
+            </div>
+
+            <!-- 3 Stat Metrics (Elsner Format) -->
+            <div class="grid grid-cols-3 gap-2 bg-white rounded-2xl p-4 border border-slate-200 mb-6 text-center">
+              <div>
+                <div class="font-heading font-extrabold text-lg text-slate-900">1M+</div>
+                <div class="text-[10px] text-slate-500 font-medium">Tickets / Mo</div>
+              </div>
+              <div class="border-x border-slate-100">
+                <div class="font-heading font-extrabold text-lg text-brand-orange">10x</div>
+                <div class="text-[10px] text-slate-500 font-medium">Faster Tap</div>
+              </div>
+              <div>
+                <div class="font-heading font-extrabold text-lg text-slate-900">42%</div>
+                <div class="text-[10px] text-slate-500 font-medium">Loss Drop</div>
+              </div>
+            </div>
+
+            <h4
+              class="font-heading font-bold text-lg text-slate-900 mb-3 group-hover:text-brand-orange transition-colors">
+              1,800+ Rugged GoNeo POS Machines Deployed for Transit Carriers
+            </h4>
+            <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              A unified handheld ticketing ecosystem with contactless NFC tapping, real-time GPS fleet tracking, and
+              instant automated cloud cash reconciliations.
+            </p>
           </div>
-          <!-- Card 2 -->
-          <div class="achievement-card">
-            <div class="achievement-stat" data-target="500" data-suffix="K+">500K+</div>
-            <div class="achievement-label">Daily POS Transactions</div>
-            <p class="achievement-desc">Processed across bus transit routes and parking toll terminals daily.</p>
+
+          <div
+            class="inline-flex items-center gap-2 text-xs font-bold text-brand-orange group-hover:gap-3 transition-all pt-4 border-t border-slate-200">
+            <span>Read Case Study</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
           </div>
-          <!-- Card 3 -->
-          <div class="achievement-card">
-            <div class="achievement-stat" data-target="99" data-suffix=".9%">99.9%</div>
-            <div class="achievement-label">Platform Uptime</div>
-            <p class="achievement-desc">Rigorous SLA standards with real-time cluster health monitoring.</p>
+        </a>
+
+        <!-- Story 2: AI ANPR Parking -->
+        <a href="case-studies.html"
+          class="bg-brand-bglight border border-slate-200 rounded-3xl p-7 hover:shadow-xl hover:border-blue-400 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Smart
+                ANPR</span>
+              <span class="text-slate-400 text-xs font-medium">Commercial Real Estate</span>
+            </div>
+
+            <!-- 3 Stat Metrics -->
+            <div class="grid grid-cols-3 gap-2 bg-white rounded-2xl p-4 border border-slate-200 mb-6 text-center">
+              <div>
+                <div class="font-heading font-extrabold text-lg text-slate-900">99.8%</div>
+                <div class="text-[10px] text-slate-500 font-medium">ANPR Accuracy</div>
+              </div>
+              <div class="border-x border-slate-100">
+                <div class="font-heading font-extrabold text-lg text-blue-600">4x</div>
+                <div class="text-[10px] text-slate-500 font-medium">Throughput</div>
+              </div>
+              <div>
+                <div class="font-heading font-extrabold text-lg text-slate-900">100%</div>
+                <div class="text-[10px] text-slate-500 font-medium">Ticketless</div>
+              </div>
+            </div>
+
+            <h4 class="font-heading font-bold text-lg text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">
+              Zero-Touch AI Gate Barriers & ANPR for 4,500+ Mall Parking Bays
+            </h4>
+            <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              Overcoming weekend highway congestion with high-speed license plate recognition cameras and automated
+              barrier triggers.
+            </p>
           </div>
-          <!-- Card 4 -->
-          <div class="achievement-card">
-            <div class="achievement-stat" data-target="100" data-suffix="%">100%</div>
-            <div class="achievement-label">In-House Engineering</div>
-            <p class="achievement-desc">Zero subcontracting. Full-cycle architecture and hardware integration.</p>
+
+          <div
+            class="inline-flex items-center gap-2 text-xs font-bold text-blue-600 group-hover:gap-3 transition-all pt-4 border-t border-slate-200">
+            <span>Read Case Study</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Story 3: Omnichannel Retail ERP -->
+        <a href="case-studies.html"
+          class="bg-brand-bglight border border-slate-200 rounded-3xl p-7 hover:shadow-xl hover:border-emerald-400 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Enterprise
+                ERP</span>
+              <span class="text-slate-400 text-xs font-medium">Multi-Chain Retail</span>
+            </div>
+
+            <!-- 3 Stat Metrics -->
+            <div class="grid grid-cols-3 gap-2 bg-white rounded-2xl p-4 border border-slate-200 mb-6 text-center">
+              <div>
+                <div class="font-heading font-extrabold text-lg text-slate-900">80%</div>
+                <div class="text-[10px] text-slate-500 font-medium">Less Manual Entry</div>
+              </div>
+              <div class="border-x border-slate-100">
+                <div class="font-heading font-extrabold text-lg text-emerald-600">3x</div>
+                <div class="text-[10px] text-slate-500 font-medium">Faster Cases</div>
+              </div>
+              <div>
+                <div class="font-heading font-extrabold text-lg text-slate-900">2hr</div>
+                <div class="text-[10px] text-slate-500 font-medium">Avg Dispatch</div>
+              </div>
+            </div>
+
+            <h4
+              class="font-heading font-bold text-lg text-slate-900 mb-3 group-hover:text-emerald-600 transition-colors">
+              Unified Inventory & Billing Across 250+ Retail Store Outlets
+            </h4>
+            <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              Automated multi-store stock ledger preventing overselling across online channels, Amazon, and physical
+              point-of-sale registers.
+            </p>
+          </div>
+
+          <div
+            class="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 group-hover:gap-3 transition-all pt-4 border-t border-slate-200">
+            <span>Read Case Study</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES WE SERVE (Elsner #industries 6-Card Grid format) -->
+  <section class="py-24 bg-brand-bglight border-b border-slate-200" id="industries">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <span class="text-brand-orange">Industries</span> We Serve
+        </h2>
+        <p class="text-slate-600 text-sm mt-2">
+          Engineered solutions customized for high-volume operational velocity.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div
+          class="bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">directions_bus</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Public Fleet Transit</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              Bus ticketing machines, automated stage fare calculation, smart card validators, and cloud dispatch
+              tracking.
+            </p>
+          </div>
+          <a href="industries.html"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:underline">
+            <span>Explore More</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+
+        <div
+          class="bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">local_parking</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Municipal Parking</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              High-speed ANPR vision cameras, automated boom barrier gate triggering, and ticketless QR payment kiosks.
+            </p>
+          </div>
+          <a href="industries.html"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:underline">
+            <span>Explore More</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+
+        <div
+          class="bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">storefront</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Retail & E-Commerce</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              Omnichannel point-of-sale systems, central stock reconciliation, and customer loyalty mobile apps.
+            </p>
+          </div>
+          <a href="industries.html"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-600 hover:underline">
+            <span>Explore More</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+
+        <div
+          class="bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">local_shipping</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Freight & Logistics</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              Electronic proof of delivery (e-POD), route optimization, cold-chain sensors, and vehicle CAN-bus
+              diagnostics.
+            </p>
+          </div>
+          <a href="industries.html"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:underline">
+            <span>Explore More</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+
+        <div
+          class="bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">account_balance</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Banking & Fintech</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              Sub-15ms fraud detection models, automated AML compliance reporting, and secure payment gateway
+              integrations.
+            </p>
+          </div>
+          <a href="industries.html"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 hover:underline">
+            <span>Explore More</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+
+        <div
+          class="bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">home_work</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Smart Communities</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              Gated society access control, visitor QR passes, HOA maintenance dues billing, and SIP intercom systems.
+            </p>
+          </div>
+          <a href="industries.html"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 hover:underline">
+            <span>Explore More</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AS FEATURED IN MARQUEE (Elsner .logostrip on-dark format) -->
+  <section class="py-12 bg-brand-navy text-white border-b border-slate-800 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 text-center">
+      <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-8">As Featured In Global Media</div>
+
+      <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-14 opacity-60">
+        <span class="font-heading font-extrabold text-base tracking-tight text-white">Business Insider</span>
+        <span class="font-heading font-extrabold text-base tracking-tight text-white">Yahoo Finance</span>
+        <span class="font-heading font-extrabold text-base tracking-tight text-white">Khaleej Times</span>
+        <span class="font-heading font-extrabold text-base tracking-tight text-white">Bloomberg</span>
+        <span class="font-heading font-extrabold text-base tracking-tight text-white">TechRadar</span>
+        <span class="font-heading font-extrabold text-base tracking-tight text-white">Mint</span>
+        <span class="font-heading font-extrabold text-base tracking-tight text-white">Inc. Magazine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLA & PROVEN PROCESS (Elsner .process-section format) -->
+  <section class="py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-brand-orange text-xs font-bold uppercase tracking-widest mb-2">HOW WE WORK</div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+          Foxvin Delivers. Reliable Timelines. <span class="text-brand-orange">Accountable Delivery.</span>
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Our SLA framework ensures you always know what's happening and when — because for enterprise decisions, "we'll
+          get back to you" isn't good enough.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="bg-brand-bglight p-8 rounded-3xl border border-slate-200 relative overflow-hidden">
+          <div class="text-3xl font-extrabold font-heading text-brand-orange mb-4">01</div>
+          <h4 class="font-heading font-bold text-lg text-slate-900 mb-2">First Response</h4>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Response within 24–48 hours across every communication channel, with a preliminary requirements breakdown.
+          </p>
+        </div>
+
+        <div class="bg-brand-bglight p-8 rounded-3xl border border-slate-200 relative overflow-hidden">
+          <div class="text-3xl font-extrabold font-heading text-brand-orange mb-4">02</div>
+          <h4 class="font-heading font-bold text-lg text-slate-900 mb-2">POC Assigned</h4>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Onboarding and a dedicated senior technical lead and project manager assigned to your account within 48
+            hours.
+          </p>
+        </div>
+
+        <div class="bg-brand-bglight p-8 rounded-3xl border border-slate-200 relative overflow-hidden">
+          <div class="text-3xl font-extrabold font-heading text-brand-orange mb-4">03</div>
+          <h4 class="font-heading font-bold text-lg text-slate-900 mb-2">Progress Updates</h4>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Bi-weekly sprint demos and timely progress updates with actionable insights, not status noise.
+          </p>
+        </div>
+
+        <div class="bg-brand-bglight p-8 rounded-3xl border border-slate-200 relative overflow-hidden">
+          <div class="text-3xl font-extrabold font-heading text-brand-orange mb-4">04</div>
+          <h4 class="font-heading font-bold text-lg text-slate-900 mb-2">Milestones Met</h4>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Pre-defined delivery timelines for every hardware batch and software milestone with rigorous QA signoff.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPRIETARY PRODUCTS SPOTLIGHT -->
+  <section class="py-24 bg-brand-bglight border-b border-slate-200" id="products">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-brand-orange text-xs font-bold uppercase tracking-widest mb-2">FLAGSHIP HARDWARE & SUITES</div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+          Foxvin's Connected <span class="text-brand-orange">Product Line</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- GoNeo POS -->
+        <div
+          class="bg-white border-2 border-orange-200/80 rounded-3xl p-8 sm:p-10 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">IoT
+                Hardware</span>
+              <span class="font-mono text-xs text-slate-400 font-semibold">SERIES-G7</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">GoNeo POS: Bus Ticketing Terminal</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+              Handheld electronic ticketing machine engineered for municipal bus fleets and transit operators.
+              High-speed thermal receipt printer, contactless RFID/NFC smartcard reader, and 18-hour battery.
+            </p>
+            <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100 mb-6 text-center">
+              <div>
+                <div class="font-bold text-slate-900 text-sm">70 mm/s</div>
+                <div class="text-[10px] text-slate-500">Thermal Print</div>
+              </div>
+              <div>
+                <div class="font-bold text-slate-900 text-sm">EMV L2</div>
+                <div class="text-[10px] text-slate-500">Contactless</div>
+              </div>
+              <div>
+                <div class="font-bold text-slate-900 text-sm">5200 mAh</div>
+                <div class="text-[10px] text-slate-500">Dual Battery</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <a href="goneo-pos.html"
+              class="inline-flex items-center gap-2 bg-brand-navy text-white text-xs font-bold px-6 py-3 rounded-full hover:bg-slate-800 transition-colors">
+              <span>View Hardware Specs</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Interactive Project Estimator / ROI Calculator -->
-    <section class="section" style="background: rgba(255, 255, 255, 0.02);">
-      <div class="container">
-        <div class="calculator-card" data-reveal="up">
-          <div class="calc-grid">
+        <!-- Pay & Park -->
+        <div
+          class="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Smart
+                Urban Mobility</span>
+              <span class="font-mono text-xs text-slate-400 font-semibold">PARK-VISION-V3</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">Pay & Park: Intelligent Parking Suite
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+              Complete automated vehicle parking ecosystem for commercial malls and tech parks. Integrates high-speed
+              ANPR cameras with automated boom barrier controls and ticketless mobile settlement.
+            </p>
+            <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100 mb-6 text-center">
+              <div>
+                <div class="font-bold text-slate-900 text-sm">99.8%</div>
+                <div class="text-[10px] text-slate-500">ANPR Accuracy</div>
+              </div>
+              <div>
+                <div class="font-bold text-slate-900 text-sm">FASTag</div>
+                <div class="text-[10px] text-slate-500">RFID Enabled</div>
+              </div>
+              <div>
+                <div class="font-bold text-slate-900 text-sm">Zero-Wait</div>
+                <div class="text-[10px] text-slate-500">Boom Gate</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <a href="pay-and-park.html"
+              class="inline-flex items-center gap-2 bg-blue-600 text-white text-xs font-bold px-6 py-3 rounded-full hover:bg-blue-700 transition-colors">
+              <span>View Parking Architecture</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQS (Elsner #faq Accordion format) -->
+  <section class="py-24 bg-white border-b border-slate-200" id="faq">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8">
+
+      <div class="text-center mb-16">
+        <div class="text-brand-orange text-xs font-bold uppercase tracking-widest mb-2">COMMON QUESTIONS</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+
+        <details class="bg-brand-bglight border border-slate-200 rounded-2xl p-6 group cursor-pointer">
+          <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base list-none">
+            <span>How does Foxvin handle intellectual property and source code ownership?</span>
+            <span
+              class="material-symbols-outlined text-brand-orange group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-xs text-slate-600 leading-relaxed mt-4 pt-4 border-t border-slate-200">
+            You retain 100% full legal ownership of all custom software code, database architectures, APIs, and hardware
+            integration schematics created during your engagement. A comprehensive IP assignment is signed before
+            kickoff.
+          </p>
+        </details>
+
+        <details class="bg-brand-bglight border border-slate-200 rounded-2xl p-6 group cursor-pointer">
+          <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base list-none">
+            <span>Can we request sample GoNeo POS units for field testing and pilot evaluation?</span>
+            <span
+              class="material-symbols-outlined text-brand-orange group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-xs text-slate-600 leading-relaxed mt-4 pt-4 border-t border-slate-200">
+            Yes! We dispatch pilot GoNeo POS Series 4 evaluation terminals loaded with your route schedules and fare
+            matrices directly to transit operators and field test labs.
+          </p>
+        </details>
+
+        <details class="bg-brand-bglight border border-slate-200 rounded-2xl p-6 group cursor-pointer">
+          <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base list-none">
+            <span>What are your typical project kickoff timelines and SLAs?</span>
+            <span
+              class="material-symbols-outlined text-brand-orange group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-xs text-slate-600 leading-relaxed mt-4 pt-4 border-t border-slate-200">
+            Our SLA guarantees an initial scope review within 24 to 48 hours. Upon contract finalization, a dedicated
+            technical architect and agile development pod are assembled to start sprint one within 5 to 7 business days.
+          </p>
+        </details>
+
+        <details class="bg-brand-bglight border border-slate-200 rounded-2xl p-6 group cursor-pointer">
+          <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base list-none">
+            <span>Does Foxvin support integrations with existing legacy ERP or hardware setups?</span>
+            <span
+              class="material-symbols-outlined text-brand-orange group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-xs text-slate-600 leading-relaxed mt-4 pt-4 border-t border-slate-200">
+            Absolutely. Our engineering teams specialize in building bridge APIs, WebSocket connectors, and CAN-bus
+            protocols that interface smoothly with existing SAP, Oracle, Zoho, or legacy on-prem systems with zero
+            operational downtime.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD GENERATION & CONTACT FORM (Elsner #contact format) -->
+  <section class="py-24 bg-brand-bglight border-b border-slate-200" id="quote-form">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div
+        class="bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- Left: Pitch & Contact Info -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <div
+              class="inline-flex items-center gap-2 bg-orange-100 text-brand-orange text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
+              LET'S TALK
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight leading-tight mb-4">
+              Get a Free Growth Audit & Technical Proposal
+            </h2>
+            <p class="text-slate-600 text-sm leading-relaxed mb-8">
+              Discuss your project scope with our solutions engineering team. We review your requirements and provide an
+              itemized architecture proposal and timeline within 24 hours.
+            </p>
+
+            <div class="space-y-4 mb-8">
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">call</span>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400 font-medium">Contact</div>
+                  <div class="text-sm font-bold text-brand-navy">+91 7259344345, 8089139028</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">mail</span>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400 font-medium">Direct Inquiries</div>
+                  <div class="text-sm font-bold text-brand-navy">sales@foxvintechnologies.com</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">location_on</span>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400 font-medium">Headquarters</div>
+                  <div class="text-sm font-bold text-brand-navy">5th Floor, CM Mathew Brothers Arcade, Chakkorathukulam,
+                    Calicut -
+                    673011
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-slate-100">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1">
+              <span class="material-symbols-outlined text-brand-orange text-[16px]">lock</span>
+              Strict NDA Protection on Inception
+            </div>
+            <p class="text-[11px] text-slate-500">Your ideas and intellectual property are safeguarded by mutual
+              non-disclosure agreements before technical exploration.</p>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="lg:col-span-7 bg-brand-bglight border border-slate-200/80 rounded-2xl p-6 sm:p-8">
+          <form class="space-y-4"
+            onsubmit="event.preventDefault(); document.getElementById('consultation-alert').classList.remove('hidden'); this.reset();">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Full Name
+                  *</label>
+                <input type="text" required placeholder="e.g. Alexander jacob"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Work Email Address
+                  *</label>
+                <input type="email" required placeholder="alex@company.com"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Phone
+                  Number</label>
+                <input type="tel" placeholder="+91 9846 123456"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Company /
+                  Organization</label>
+                <input type="text" placeholder="e.g. Apex Global Logistics"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange">
+              </div>
+            </div>
+
             <div>
-              <div class="badge badge-blue">Interactive Tool</div>
-              <h2>Configure Your <span class="editorial-accent">Project Solution</span></h2>
-              <p>Select the modules and services your enterprise needs to get an instant scope approximation.</p>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Core Service or
+                Product of Interest *</label>
+              <select
+                class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange">
+                <option value="custom-web">Website & Web Application Development</option>
+                <option value="mobile-app">Mobile App Development (iOS / Android / Flutter)</option>
+                <option value="ai-retail">AI Automation - Retail & E-Commerce</option>
+                <option value="goneo-pos">GoNeo POS Bus Ticketing Machine & Hardware</option>
+                <option value="pay-and-park">Pay & Park management application</option>
+                <option value="seller-erp">Ecommerce Seller ERP</option>
+              </select>
+            </div>
 
-              <div class="calc-options-grid">
-                <label class="calc-checkbox-label">
-                  <input type="checkbox" class="calc-checkbox" data-price="2500" data-days="21" checked>
-                  <span>Corporate Web Portal</span>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Estimated Project
+                Budget</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <label
+                  class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg p-2 cursor-pointer hover:border-brand-orange">
+                  <input type="radio" name="budget" checked class="text-brand-orange focus:ring-brand-orange">
+                  <span>Rs.10k - Rs.25k</span>
                 </label>
-                <label class="calc-checkbox-label">
-                  <input type="checkbox" class="calc-checkbox" data-price="4200" data-days="35">
-                  <span>Custom E-Commerce Store</span>
+                <label
+                  class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg p-2 cursor-pointer hover:border-brand-orange">
+                  <input type="radio" name="budget" class="text-brand-orange focus:ring-brand-orange">
+                  <span>Rs.25k - Rs.50k</span>
                 </label>
-                <label class="calc-checkbox-label">
-                  <input type="checkbox" class="calc-checkbox" data-price="5500" data-days="45" checked>
-                  <span>Mobile App (iOS/Android)</span>
+                <label
+                  class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg p-2 cursor-pointer hover:border-brand-orange">
+                  <input type="radio" name="budget" class="text-brand-orange focus:ring-brand-orange">
+                  <span>Rs.50k - Rs.100k</span>
                 </label>
-                <label class="calc-checkbox-label">
-                  <input type="checkbox" class="calc-checkbox" data-price="3800" data-days="30">
-                  <span>AI Automation Pipeline</span>
-                </label>
-                <label class="calc-checkbox-label">
-                  <input type="checkbox" class="calc-checkbox" data-price="4800" data-days="40">
-                  <span>Bus Ticketing POS Terminal</span>
-                </label>
-                <label class="calc-checkbox-label">
-                  <input type="checkbox" class="calc-checkbox" data-price="3200" data-days="25">
-                  <span>Pay &amp; Park Management</span>
-                </label>
-                <label class="calc-checkbox-label">
-                  <input type="checkbox" class="calc-checkbox" data-price="4500" data-days="35">
-                  <span>E-Commerce Seller ERP</span>
-                </label>
-                <label class="calc-checkbox-label">
-                  <input type="checkbox" class="calc-checkbox" data-price="2900" data-days="20">
-                  <span>Residence Association Suite</span>
+                <label
+                  class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg p-2 cursor-pointer hover:border-brand-orange">
+                  <input type="radio" name="budget" class="text-brand-orange focus:ring-brand-orange">
+                  <span>Rs.100k+</span>
                 </label>
               </div>
             </div>
 
-            <div class="calc-result-box">
-              <span style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 0.05em;">Estimated Baseline</span>
-              <div class="calc-price" id="calcEstimatedPrice">$8,000</div>
-              <div class="calc-delivery" id="calcEstimatedTime">Estimated Timeline: 6-8 Weeks</div>
-              <a href="contact.html" class="btn btn-primary" style="width: 100%;">Discuss Solution Scope &rarr;</a>
-              <button id="calcResetBtn" type="button" style="background: transparent; border: none; color: var(--text-dim); font-size: 0.85rem; margin-top: 1rem; cursor: pointer;">Reset Selection</button>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Project Scope &
+                Technical Details *</label>
+              <textarea rows="3" required
+                placeholder="Tell us about your project objectives, timeline, or current bottlenecks..."
+                class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange"></textarea>
             </div>
-          </div>
+
+            <button type="submit"
+              class="w-full bg-brand-orange hover:bg-brand-hover text-white font-bold py-3.5 px-6 rounded-full shadow-lg shadow-orange-500/25 transition-all text-sm flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+              <span>Submit & Request Solution Proposal</span>
+              <span class="w-6 h-6 rounded-full bg-white text-brand-orange flex items-center justify-center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+
+            <div id="consultation-alert"
+              class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold text-center">
+              ✓ Thank you! A Foxvin solutions architect has received your request and will reach out within 24 business
+              hours.
+            </div>
+
+          </form>
         </div>
+
       </div>
-    </section>
 
-    <!-- Why Choose Foxvin -->
-    <section class="section">
-      <div class="container">
-        <div class="section-title-wrap" data-reveal="up">
-          <div class="badge">The Foxvin Advantage</div>
-          <h2 class="section-heading">Engineered for <span class="editorial-accent">Reliability &amp; Scale</span></h2>
-          <p class="section-subheading">
-            Why leading transport operators, retail chains, and forward-thinking businesses trust Foxvin.
-          </p>
-          <span class="section-heading-line" aria-hidden="true"></span>
-        </div>
+    </div>
+  </section>
 
-        <div class="about-features-grid" data-reveal-stagger>
-          <div class="about-feature-box">
-            <h4>Hardware + Software Co-Engineering</h4>
-            <p>Unlike conventional web dev agencies, we directly integrate firmware, thermal printers, barcode scanners, NFC readers, and Android POS hardware.</p>
-          </div>
-          <div class="about-feature-box">
-            <h4>Offline-First Resilience</h4>
-            <p>Our ticketing and parking software stores transactions locally with encrypted SQLite databases, synchronizing seamlessly whenever connectivity resumes.</p>
-          </div>
-          <div class="about-feature-box">
-            <h4>Modern High-Availability Cloud</h4>
-            <p>Built with enterprise microservices, automated failover, load balancing, and stringent role-based access control protecting your financial audits.</p>
-          </div>
-          <div class="about-feature-box">
-            <h4>Dedicated 24/7 Production SLA</h4>
-            <p>Direct line of support with our core engineering team to guarantee rapid resolution, continuous patches, and zero revenue downtime.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <?php include 'includes/footer.php'; ?>
 
-  <!-- Dynamic Shared Footer & Modals (Loaded from footer.html) -->
-  <div id="footer-placeholder"></div>
-
-  <script src="js/main.js"></script>
 </body>
+
 </html>

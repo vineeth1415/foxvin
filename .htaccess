@@ -1,0 +1,5 @@
+DirectoryIndex index.html index.php
+
+<FilesMatch "\.html$">
+  SetHandler application/x-httpd-php
+</FilesMatch>

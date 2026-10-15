@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed-dim": "#bec6e0", "energy-orange-bright": "#FF6B00", "energy-orange-subtle": "#FFF7ED", "tertiary": "#006398", "on-secondary-container": "#5c647a", "surface-container-lowest": "#ffffff", "error": "#ba1a1a", "on-surface": "#111c2d", "surface-container-highest": "#d8e3fb", "on-background": "#111c2d", "tertiary-fixed-dim": "#93ccff", "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#3f465c", "primary-fixed-dim": "#ffb599", "on-tertiary-fixed-variant": "#004b73", "outline-variant": "#e4bfb1", "inverse-surface": "#263143", "surface-container-low": "#f0f3ff", "deep-navy-dark": "#0B1120", "surface-tint": "#a63b00", "on-primary-fixed-variant": "#7f2b00", "primary": "#a63b00", "primary-fixed": "#ffdbce", "on-tertiary-container": "#002f4a", "secondary-fixed": "#dae2fd", "outline": "#8f7065", "primary-container": "#ff5e00", "inverse-primary": "#ffb599", "surface-bright": "#f9f9ff", "error-container": "#ffdad6", "on-secondary": "#ffffff", "on-primary-container": "#531900", "on-error-container": "#93000a", "on-surface-variant": "#5b4137", "on-primary-fixed": "#370e00", "slate-surface": "#F8FAFC", "surface": "#f9f9ff", "secondary": "#565e74", "on-secondary-fixed": "#131b2e", "secondary-container": "#dae2fd", "surface-container": "#e7eeff", "surface-container-high": "#dee8ff", "tertiary-container": "#359ade", "slate-border": "#E2E8F0", "tech-glow": "rgba(255, 94, 0, 0.12)", "on-error": "#ffffff", "on-tertiary-fixed": "#001d31", "inverse-on-surface": "#ecf1ff", "surface-variant": "#d8e3fb", "tertiary-fixed": "#cce5ff", "background": "#f9f9ff", "surface-dim": "#cfdaf2", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-sm": "1rem", "margin-lg": "5rem", "space-md": "1rem", "margin-md": "3rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "gutter": "1.5rem", "margin": "1.5rem", "gutter-lg": "2rem", "space-xl": "2.5rem" }, "fontFamily": { "display-xl-mobile": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "metric-display": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"], "display-xl": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-lg": ["Plus Jakarta Sans"] }, "fontSize": { "display-xl-mobile": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "metric-display": ["48px", { "lineHeight": "52px", "fontWeight": "800" }], "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "title-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "display-xl": ["56px", { "lineHeight": "64px", "fontWeight": "800" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "700" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><?php include 'includes/header.php'; ?><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<!-- 1. Product Breadcrumb & Trust Micro-Ribbon -->
+<section class="w-full bg-deep-navy-dark text-surface-container-highest px-gutter-sm lg:px-gutter-lg py-space-sm border-none">
+<div class="max-w-[1320px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-sm">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs text-secondary-fixed-dim font-label-md text-label-md">
+<a class="hover:text-surface-container-lowest transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[15px]">home</span> Products
+        </a>
+<span class="text-secondary-fixed-dim/40">/</span>
+<a class="hover:text-surface-container-lowest transition-colors" href="#">Smart Urban Mobility</a>
+<span class="text-secondary-fixed-dim/40">/</span>
+<span class="text-primary-fixed font-title-sm text-title-sm font-semibold">Pay &amp; Park Autonomous Suite</span>
+</nav>
+<!-- Badges / Micro Certifications -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded bg-inverse-surface/80 text-surface-bright font-label-md text-label-md">
+<span class="material-symbols-outlined text-primary-container text-[14px]">auto_awesome</span>
+          99.8% ANPR Optical Accuracy
+        </span>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded bg-inverse-surface/80 text-surface-bright font-label-md text-label-md">
+<span class="material-symbols-outlined text-tertiary-container text-[14px]">speed</span>
+          Sub-400ms Boom Trigger
+        </span>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded bg-inverse-surface/80 text-surface-bright font-label-md text-label-md">
+<span class="material-symbols-outlined text-primary-container text-[14px]">lock</span>
+          PCI-DSS Level 1 Compliant
+        </span>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded bg-inverse-surface/80 text-surface-bright font-label-md text-label-md">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[14px]">cloud_done</span>
+          Multi-Tenant Cloud
+        </span>
+</div>
+</div>
+</section>
+<!-- 2. Hero Section: Split Asymmetric Viewport -->
+<section class="w-full bg-surface-container-lowest py-space-xl lg:py-margin-lg px-gutter-sm lg:px-gutter-lg relative overflow-hidden">
+<!-- Ambient Tech Glow -->
+<div class="absolute -top-32 right-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 -left-20 w-80 h-80 bg-tertiary/5 rounded-full blur-2xl pointer-events-none"></div>
+<div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center relative z-10">
+<!-- Left Column: Typography & Intent Hierarchy -->
+<div class="lg:col-span-6 flex flex-col items-start gap-space-md">
+<!-- Status Tag -->
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded bg-energy-orange-subtle text-primary font-label-md text-label-md tracking-wide uppercase font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+          Smart Urban Mobility &amp; Parking AI
+        </div>
+<!-- Main Headline -->
+<h1 class="font-display-xl text-display-xl text-on-surface tracking-tight leading-tight">
+          Pay &amp; Park: AI-Powered Autonomous Parking Management &amp; Fast-Track Access.
+        </h1>
+<!-- Subheadline -->
+<p class="font-body-lg text-body-lg text-secondary leading-relaxed">
+          Transform commercial malls, tech parks, airports, and multi-level parking structures with edge-AI Automatic Number Plate Recognition (ANPR), frictionless boom barrier automation, dynamic digital space guidance, and cashless mobile checkout.
+        </p>
+<!-- Metric Summary Chips -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm w-full pt-space-xs">
+<div class="bg-surface-container-low p-space-sm rounded-xl">
+<span class="block font-headline-sm text-headline-sm font-bold text-primary-container">99.8%</span>
+<span class="block font-label-md text-label-md text-secondary">Optical ANPR Accuracy</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl">
+<span class="block font-headline-sm text-headline-sm font-bold text-on-surface">&lt;0.4s</span>
+<span class="block font-label-md text-label-md text-secondary">Barrier Trigger Latency</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl">
+<span class="block font-headline-sm text-headline-sm font-bold text-on-surface">Zero</span>
+<span class="block font-label-md text-label-md text-secondary">Ticket Bottlenecks</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl">
+<span class="block font-headline-sm text-headline-sm font-bold text-tertiary">100%</span>
+<span class="block font-label-md text-label-md text-secondary">Cashless Audit</span>
+</div>
+</div>
+<!-- Action CTAs -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm pt-space-sm w-full">
+<a class="inline-flex items-center justify-center px-space-lg py-space-md rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold hover:bg-energy-orange-bright transition-all shadow-md hover:shadow-lg text-center gap-2" href="#site-audit">
+<span>Request Interactive Demo &amp; Site Audit</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center px-space-md py-space-md rounded-xl bg-surface-container-high text-on-surface font-label-lg text-label-lg font-semibold hover:bg-surface-container-highest transition-colors text-center gap-2" href="#specifications">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span>Download Architecture Blueprint (PDF)</span>
+</a>
+</div>
+</div>
+<!-- Right Column: Interactive Hardware Deployment Showcase -->
+<div class="lg:col-span-6 relative">
+<div class="relative rounded-xl overflow-hidden shadow-xl bg-deep-navy-dark">
+<!-- Featured Deployment Photograph -->
+<img alt="Foxvin Pay &amp; Park Smart Access Gate Lane Deployment with ANPR Camera and LED Boom Barrier" class="w-full h-[460px] object-cover opacity-90 transition-transform duration-700 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq6u-YVSMa0r7hzZVJS6iSB8FRA2bWDBmulEX6aCAO3-HjXCBz80dichKih1jpVDd44kWfx_P1ukBJI722-nqCCmIw3n0lddqe46kjrq63zEhoHU2ixquO9AL4jCPyE_xhGBLliT4h53LCX3AD_1Jf3eir7oP0orDHVjYWAmnvAXH-BxOJdz4FBLTccnazQolo7nwwGlWQeDTfdxHzoGw75JO-4gy1ZlkGa2_GoxcOxBIanU4E9AfIwg"/>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-deep-navy-dark via-deep-navy-dark/30 to-transparent pointer-events-none"></div>
+<!-- Hotspot Callout 1: ANPR Camera -->
+<div class="absolute top-12 right-12 group cursor-pointer">
+<div class="flex items-center gap-2 bg-deep-navy-dark/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg transition-transform group-hover:scale-105">
+<span class="w-3 h-3 rounded-full bg-energy-orange-bright animate-ping"></span>
+<span class="font-label-md text-label-md text-surface-container-lowest font-medium">Dual-Spectrum ANPR AI Camera</span>
+</div>
+<div class="hidden group-hover:block absolute right-0 mt-2 w-64 bg-surface-container-lowest p-space-sm rounded-xl shadow-xl z-20 text-on-surface">
+<span class="font-title-sm text-title-sm font-bold block mb-1 text-primary-container">Sub-Meter Optical Edge AI</span>
+<p class="font-body-sm text-body-sm text-secondary">Infrared strobe handles reflective plate glare, rain streaks, and dark vehicle speeds up to 60 km/h.</p>
+</div>
+</div>
+<!-- Hotspot Callout 2: LED Boom Gate -->
+<div class="absolute bottom-28 left-8 group cursor-pointer">
+<div class="flex items-center gap-2 bg-deep-navy-dark/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg transition-transform group-hover:scale-105">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span>
+<span class="font-label-md text-label-md text-surface-container-lowest font-medium">LED Boom Barrier with Anti-Tailgate Radar</span>
+</div>
+<div class="hidden group-hover:block absolute left-0 bottom-full mb-2 w-64 bg-surface-container-lowest p-space-sm rounded-xl shadow-xl z-20 text-on-surface">
+<span class="font-title-sm text-title-sm font-bold block mb-1 text-tertiary">Sub-0.4s Fast Rise Gate</span>
+<p class="font-body-sm text-body-sm text-secondary">Brushless DC motor tested for 10M open/close cycles with smart rebound safety loops.</p>
+</div>
+</div>
+<!-- Hotspot Callout 3: Touchless Totem Kiosk -->
+<div class="absolute top-1/2 right-1/4 group cursor-pointer">
+<div class="flex items-center gap-2 bg-deep-navy-dark/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg transition-transform group-hover:scale-105">
+<span class="w-2.5 h-2.5 rounded-full bg-energy-orange-bright"></span>
+<span class="font-label-md text-label-md text-surface-container-lowest font-medium">Touchless NFC / QR Totem</span>
+</div>
+</div>
+<!-- Bottom Live Status Bar -->
+<div class="absolute bottom-0 inset-x-0 bg-deep-navy-dark/95 backdrop-blur-md p-space-sm flex items-center justify-between text-surface-container-highest">
+<div class="flex items-center gap-2 font-label-md text-label-md">
+<span class="material-symbols-outlined text-primary-container text-[16px]">videocam</span>
+<span>Lane #02 Active</span>
+<span class="text-secondary-fixed-dim">|</span>
+<span class="text-tertiary-fixed-dim">Target Identified: [CA • 7XYZ491]</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-fixed bg-primary-container/20 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Barrier Cleared (312ms)
+            </span>
+</div>
+</div>
+<!-- Floating Metric Box Offset -->
+<div class="hidden md:flex absolute -bottom-6 -right-6 bg-surface-container-lowest p-space-md rounded-xl shadow-xl items-center gap-space-md z-20 max-w-xs">
+<div class="w-12 h-12 rounded-xl bg-energy-orange-subtle flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[28px]">insights</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">38% Gain</div>
+<div class="font-body-sm text-body-sm text-secondary">In peak vehicle entry &amp; exit throughput per lane hour</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Key Stat Ribbon / Proof Bar -->
+<section class="w-full bg-deep-navy-dark text-surface-container-lowest py-space-lg px-gutter-sm lg:px-gutter-lg">
+<div class="max-w-[1320px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-space-lg text-center md:text-left">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-metric-display text-metric-display font-extrabold text-surface-container-lowest tracking-tight">
+          99.8<span class="text-primary-container">%</span>
+</span>
+<span class="font-label-lg text-label-lg text-secondary-fixed-dim mt-1">Edge ANPR OCR Accuracy</span>
+</div>
+<div class="flex flex-col items-center md:items-start">
+<span class="font-metric-display text-metric-display font-extrabold text-surface-container-lowest tracking-tight">
+          0.38<span class="text-primary-container">s</span>
+</span>
+<span class="font-label-lg text-label-lg text-secondary-fixed-dim mt-1">Average Barrier Lift Latency</span>
+</div>
+<div class="flex flex-col items-center md:items-start">
+<span class="font-metric-display text-metric-display font-extrabold text-surface-container-lowest tracking-tight">
+          10<span class="text-primary-container">M</span>
+</span>
+<span class="font-label-lg text-label-lg text-secondary-fixed-dim mt-1">Barrier MTBF Duty Cycles</span>
+</div>
+<div class="flex flex-col items-center md:items-start">
+<span class="font-metric-display text-metric-display font-extrabold text-surface-container-lowest tracking-tight">
+          0<span class="text-primary-container">Sec</span>
+</span>
+<span class="font-label-lg text-label-lg text-secondary-fixed-dim mt-1">Paper Ticket Dispense Delay</span>
+</div>
+</div>
+</section>
+<!-- 4. How It Works: The 4-Step Frictionless Flow -->
+<section class="w-full bg-surface-container-low py-space-xl lg:py-margin-lg px-gutter-sm lg:px-gutter-lg">
+<div class="max-w-[1320px] mx-auto flex flex-col gap-space-xl">
+<!-- Section Header -->
+<div class="flex flex-col items-start gap-space-xs max-w-2xl">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">End-to-End Velocity</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          How It Works: 4 Seconds from Approach to Reserved Bay
+        </h2>
+<p class="font-body-md text-body-md text-secondary">
+          Eliminate paper tickets, broken card dispensers, manual attendants, and exit-gate queue backups through automated optical and sensor telemetry.
+        </p>
+</div>
+<!-- Step Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Step 01 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-xl text-display-xl font-extrabold text-primary-container/20 group-hover:text-primary-container transition-colors">01</span>
+<span class="material-symbols-outlined text-primary-container text-[32px]">photo_camera</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs font-bold">Instant Optical Recognition</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Dual-spectrum ANPR cameras capture vehicle plate numbers in sub-100ms. Deep learning filters out dirty plates, angled headlights, fog, and torrential rain with 99.8% precision.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low px-space-sm py-1 rounded text-secondary font-label-md text-label-md">
+            Trigger: Sub-100ms Frame Capture
+          </div>
+</div>
+<!-- Step 02 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-tertiary"></div>
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-xl text-display-xl font-extrabold text-tertiary/20 group-hover:text-tertiary transition-colors">02</span>
+<span class="material-symbols-outlined text-tertiary text-[32px]">fence</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs font-bold">Automated Barrier Opening</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Edge controller authenticates vehicle entry timestamp to cloud without relying on cloud round-trip delay. Fast brushless gate lifts in &lt; 0.4s with safety radar protection.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low px-space-sm py-1 rounded text-secondary font-label-md text-label-md">
+            Rise Velocity: 0.4s to 0.8s
+          </div>
+</div>
+<!-- Step 03 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-xl text-display-xl font-extrabold text-primary-container/20 group-hover:text-primary-container transition-colors">03</span>
+<span class="material-symbols-outlined text-primary-container text-[32px]">explore</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs font-bold">Ultrasonic Bay Guidance</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Overhead dual-color LED sensors guide motorists in real time. Dynamic LED aisle displays indicate exact available slot counts for compact, EV, or accessible bays.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low px-space-sm py-1 rounded text-secondary font-label-md text-label-md">
+            Detection: 99.9% Overhead Ultrasonic
+          </div>
+</div>
+<!-- Step 04 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-tertiary"></div>
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-xl text-display-xl font-extrabold text-tertiary/20 group-hover:text-tertiary transition-colors">04</span>
+<span class="material-symbols-outlined text-tertiary text-[32px]">payments</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs font-bold">Frictionless Cashless Exit</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Auto-debits through Fastag/RFID tolling, or instant scan-to-pay QR displays at the exit barrier. Supports Apple Pay, Google Pay, and contactless cards in zero queue time.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low px-space-sm py-1 rounded text-secondary font-label-md text-label-md">
+            Settlement: Instant PCI-DSS Gateway
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Comprehensive Modular Components Grid -->
+<section class="w-full bg-surface-container-lowest py-space-xl lg:py-margin-lg px-gutter-sm lg:px-gutter-lg">
+<div class="max-w-[1320px] mx-auto flex flex-col gap-space-xl">
+<!-- Section Title -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="max-w-xl">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">Engineered Hardware &amp; Cloud Stack</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-space-xs">
+            Modular Hardware &amp; Enterprise Software Components
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-secondary max-w-md">
+          Built as fully integrated systems or retrofittable standalone building blocks for existing turnstiles, induction loops, and parking decks.
+        </p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Component A: ANPR AI Camera -->
+<div class="bg-slate-surface p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-energy-orange-subtle flex items-center justify-center text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-[28px]">center_focus_strong</span>
+</div>
+<h3 class="font-title-md text-title-md font-bold text-on-surface mb-space-xs">High-Precision ANPR AI Cameras</h3>
+<p class="font-body-sm text-body-sm text-secondary mb-space-md">
+              Sub-meter recognition accuracy with integrated edge deep learning NPU. Reads standard plates, reflective vanity formats, diplomatic tags, and heavy commercial vehicles.
+            </p>
+<ul class="space-y-1.5 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check</span>
+                Dual Optical + IR Polarized Strobe
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check</span>
+                IP67 Weatherproof Sealed Enclosure
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check</span>
+                Edge Processing with On-device White/Blacklist
+              </li>
+</ul>
+</div>
+<div class="mt-space-lg pt-space-sm bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Capture Rate</span>
+<span class="font-title-sm text-title-sm font-bold text-primary-container">60 FPS @ 4K</span>
+</div>
+</div>
+<!-- Component B: Boom Barrier Gate -->
+<div class="bg-slate-surface p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-tertiary mb-space-md">
+<span class="material-symbols-outlined text-[28px]">speed</span>
+</div>
+<h3 class="font-title-md text-title-md font-bold text-on-surface mb-space-xs">High-Speed Brushless Boom Barriers</h3>
+<p class="font-body-sm text-body-sm text-secondary mb-space-md">
+              Industrial grade high-frequency gate mechanics built for 24/7 continuous operation. Integrated millimeter-wave anti-collision radar protects vehicles and pedestrians.
+            </p>
+<ul class="space-y-1.5 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check</span>
+                Brushless DC Motor (10 Million MTBF)
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check</span>
+                Dynamic Neon LED Boom Arm Status Lights
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check</span>
+                Adjustable 1.2s – 3.0s Lift Modulation
+              </li>
+</ul>
+</div>
+<div class="mt-space-lg pt-space-sm bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Duty Cycle</span>
+<span class="font-title-sm text-title-sm font-bold text-tertiary">100% Continuous</span>
+</div>
+</div>
+<!-- Component C: Pay-on-Foot Kiosks -->
+<div class="bg-slate-surface p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-energy-orange-subtle flex items-center justify-center text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-[28px]">point_of_sale</span>
+</div>
+<h3 class="font-title-md text-title-md font-bold text-on-surface mb-space-xs">Automated Pay-on-Foot Totems</h3>
+<p class="font-body-sm text-body-sm text-secondary mb-space-md">
+              Outdoor sunlight-readable touchscreen kiosks for pedestrian lobbies and exit plazas. Supports contactless cards, NFC, UPI QR, and paper thermal receipts.
+            </p>
+<ul class="space-y-1.5 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check</span>
+                1,500 Nits Anti-Glare Gorilla Glass
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check</span>
+                EMV Level 2 &amp; PCI-PTS 6.x Certified Reader
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check</span>
+                High-Speed 220mm/s Thermal Auto-Cutter
+              </li>
+</ul>
+</div>
+<div class="mt-space-lg pt-space-sm bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Display Size</span>
+<span class="font-title-sm text-title-sm font-bold text-primary-container">15.6" Capacitive</span>
+</div>
+</div>
+<!-- Component D: Ultrasonic Bay Detection -->
+<div class="bg-slate-surface p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-tertiary mb-space-md">
+<span class="material-symbols-outlined text-[28px]">sensors</span>
+</div>
+<h3 class="font-title-md text-title-md font-bold text-on-surface mb-space-xs">Ultrasonic &amp; Video Bay Sensors</h3>
+<p class="font-body-sm text-body-sm text-secondary mb-space-md">
+              Overhead sensors with high-intensity dual-color (Red/Green/Blue) indicator lamps showing space availability at distances over 80 meters down aisles.
+            </p>
+<ul class="space-y-1.5 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check</span>
+                Multi-color LEDs (Red, Green, Blue for EV)
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check</span>
+                RS485 Daisy-Chain or PoE Mesh Topology
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check</span>
+                Zero Blind-Spot Bay Surveillance Option
+              </li>
+</ul>
+</div>
+<div class="mt-space-lg pt-space-sm bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Detection Radius</span>
+<span class="font-title-sm text-title-sm font-bold text-tertiary">0.5m – 4.5m Range</span>
+</div>
+</div>
+<!-- Component E: Central Cloud Management (Spans 2 columns on lg) -->
+<div class="lg:col-span-2 bg-deep-navy-dark text-surface-container-lowest p-space-lg rounded-xl shadow-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[28px]">dashboard</span>
+</div>
+<span class="font-label-md text-label-md uppercase tracking-wider bg-primary-container/20 text-primary-fixed px-3 py-1 rounded">
+                Real-Time Cloud Telemetry
+              </span>
+</div>
+<h3 class="font-title-md text-title-md font-bold text-surface-container-lowest mb-space-xs">Cloud Central Management Dashboard</h3>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim mb-space-md">
+              Unified command center delivering live vehicle heatmaps, dynamic pricing rules based on current occupancy, tenant pass allocations, revenue reconciliation, and audit logs.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm text-surface-container-highest font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+                Dynamic Surge &amp; Time-Band Pricing Matrix
+              </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+                Automated ANPR Blacklist / Stolen Plate Alerts
+              </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+                ERP Integration with SAP, Oracle &amp; Salesforce
+              </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+                100% Offline Gateway Failover Redundancy
+              </div>
+</div>
+</div>
+<!-- Micro Data Visualization Bar -->
+<div class="mt-space-lg bg-inverse-surface/80 p-space-sm rounded-lg flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-energy-orange-bright"></span>
+<span class="font-label-md text-label-md text-surface-container-lowest font-medium">99.99% Platform Uptime</span>
+</div>
+<span class="font-label-md text-label-md text-secondary-fixed-dim">REST API &amp; MQTT Telemetry Native</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Technical Specifications Matrix -->
+<section class="w-full bg-surface-container-low py-space-xl lg:py-margin-lg px-gutter-sm lg:px-gutter-lg" id="specifications">
+<div class="max-w-[1320px] mx-auto flex flex-col gap-space-xl">
+<div class="flex flex-col items-start gap-space-xs max-w-xl">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">Rigorous Engineering</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Technical Specifications Matrix
+        </h2>
+<p class="font-body-md text-body-md text-secondary">
+          Certified for mission-critical infrastructure demanding continuous 24/7 uptime under extreme weather and high vehicle throughput.
+        </p>
+</div>
+<!-- Specification Cards Table -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Spec 1: ANPR -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center gap-2 text-primary font-title-sm text-title-sm font-bold mb-space-sm">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+<span>ANPR Vision Engine</span>
+</div>
+<dl class="space-y-space-xs font-body-sm text-body-sm divide-y-0">
+<div>
+<dt class="font-label-md text-label-md text-secondary">Recognition Speed</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">&lt; 85ms on Edge NPU</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Accuracy Level</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-primary-container">99.8% Multi-Jurisdiction</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Supported Formats</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">120+ International Plates</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Vehicle Approach Speed</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">Up to 60 km/h (37 mph)</dd>
+</div>
+</dl>
+</div>
+<!-- Spec 2: Boom Gate -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center gap-2 text-tertiary font-title-sm text-title-sm font-bold mb-space-sm">
+<span class="material-symbols-outlined text-[20px]">hardware</span>
+<span>Barrier Mechanics</span>
+</div>
+<dl class="space-y-space-xs font-body-sm text-body-sm">
+<div>
+<dt class="font-label-md text-label-md text-secondary">Motor Type</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">Brushless DC High-Torque</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Opening Velocity</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-tertiary">0.4s to 1.8s (Tunable)</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Arm Length Capacity</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">3.0m to 6.0m Telescopic</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Safety Sensors</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">Radar + Ground Loop Bounce</dd>
+</div>
+</dl>
+</div>
+<!-- Spec 3: Connectivity -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center gap-2 text-primary font-title-sm text-title-sm font-bold mb-space-sm">
+<span class="material-symbols-outlined text-[20px]">lan</span>
+<span>Protocols &amp; I/O</span>
+</div>
+<dl class="space-y-space-xs font-body-sm text-body-sm">
+<div>
+<dt class="font-label-md text-label-md text-secondary">Industrial Buses</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">RS485, CAN-Bus 2.0B</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Network Protocols</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">MQTT, REST API, WebSockets</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Access Interfaces</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">Wiegand 26/34, Relay Dry</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Cellular Fallback</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">4G LTE / 5G Dual SIM Slot</dd>
+</div>
+</dl>
+</div>
+<!-- Spec 4: Architecture -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center gap-2 text-tertiary font-title-sm text-title-sm font-bold mb-space-sm">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+<span>Deployment Architecture</span>
+</div>
+<dl class="space-y-space-xs font-body-sm text-body-sm">
+<div>
+<dt class="font-label-md text-label-md text-secondary">Edge Local Gateway</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">100% Offline Lane Autonomy</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Cloud Hosting</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-tertiary">AWS / Azure / Private VPC</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Security Standards</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">PCI-DSS L1, SOC 2 Type II</dd>
+</div>
+<div class="pt-space-xs">
+<dt class="font-label-md text-label-md text-secondary">Ingress Protection</dt>
+<dd class="font-title-sm text-title-sm font-semibold text-on-surface">IP66 / NEMA 4X Rated</dd>
+</div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Commercial Value & ROI for Operators -->
+<section class="w-full bg-deep-navy-dark text-surface-container-lowest py-space-xl lg:py-margin-lg px-gutter-sm lg:px-gutter-lg relative">
+<div class="max-w-[1320px] mx-auto flex flex-col gap-space-xl">
+<!-- Section Header -->
+<div class="flex flex-col items-center text-center gap-space-xs max-w-2xl mx-auto">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary-container font-bold">Measurable Business Impact</span>
+<h2 class="font-headline-lg text-headline-lg text-surface-container-lowest tracking-tight">
+          Engineered for Rapid Commercial ROI
+        </h2>
+<p class="font-body-md text-body-md text-secondary-fixed-dim">
+          Real metrics reported by airport authorities, Tier-1 shopping mall REITs, and enterprise tech campuses across 180+ active sites.
+        </p>
+</div>
+<!-- ROI Value Pillars -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- ROI 1 -->
+<div class="bg-inverse-surface/80 p-space-lg rounded-xl shadow-md flex flex-col justify-between">
+<div>
+<div class="font-metric-display text-metric-display font-extrabold text-primary-container mb-space-xs">+38%</div>
+<h4 class="font-title-md text-title-md font-bold text-surface-container-lowest mb-space-xs">Peak Hour Throughput</h4>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim">
+              Eliminate entrance bottleneck tailbacks during peak shopping or morning campus arrival hours with seamless sub-second recognition.
+            </p>
+</div>
+<div class="mt-space-md flex items-center gap-1.5 text-primary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> Zero Vehicle Queues
+          </div>
+</div>
+<!-- ROI 2 -->
+<div class="bg-inverse-surface/80 p-space-lg rounded-xl shadow-md flex flex-col justify-between">
+<div>
+<div class="font-metric-display text-metric-display font-extrabold text-tertiary-container mb-space-xs">99.9%</div>
+<h4 class="font-title-md text-title-md font-bold text-surface-container-lowest mb-space-xs">Revenue Leakage Elimination</h4>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim">
+              Strict automated timestamp matches and direct payment gateway audits remove lost ticket manual overrides and cash shrinkage entirely.
+            </p>
+</div>
+<div class="mt-space-md flex items-center gap-1.5 text-tertiary-fixed-dim font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">verified_user</span> Real-Time Audit Log
+          </div>
+</div>
+<!-- ROI 3 -->
+<div class="bg-inverse-surface/80 p-space-lg rounded-xl shadow-md flex flex-col justify-between">
+<div>
+<div class="font-metric-display text-metric-display font-extrabold text-primary-container mb-space-xs">75%</div>
+<h4 class="font-title-md text-title-md font-bold text-surface-container-lowest mb-space-xs">Staff Overhead Reduction</h4>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim">
+              Centralize lane supervision from dozens of gate booths into a single remote operator console. Free staff for customer concierge roles.
+            </p>
+</div>
+<div class="mt-space-md flex items-center gap-1.5 text-primary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">reduce_capacity</span> 1 Attendant per 24 Lanes
+          </div>
+</div>
+<!-- ROI 4 -->
+<div class="bg-inverse-surface/80 p-space-lg rounded-xl shadow-md flex flex-col justify-between">
+<div>
+<div class="font-metric-display text-metric-display font-extrabold text-surface-container-lowest mb-space-xs">100%</div>
+<h4 class="font-title-md text-title-md font-bold text-surface-container-lowest mb-space-xs">Loyalty &amp; Valet Integration</h4>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim">
+              Connect mall tenant receipts for parking validation discounts, VIP reservation bays, and EV charger bill consolidation into a single folio.
+            </p>
+</div>
+<div class="mt-space-md flex items-center gap-1.5 text-secondary-fixed-dim font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">api</span> Open API Integrations
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Interactive Facility Site Audit & Solution Architecture Consultation Form -->
+<section class="w-full bg-surface-container-lowest py-space-xl lg:py-margin-lg px-gutter-sm lg:px-gutter-lg" id="site-audit">
+<div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<!-- Left Info Box -->
+<div class="lg:col-span-5 flex flex-col items-start gap-space-md">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">Fast-Track Implementation</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Schedule Your Free Facility Site Audit &amp; System Layout
+        </h2>
+<p class="font-body-md text-body-md text-secondary">
+          Our field mobility engineering team will analyze your access topology, traffic lane counts, optical sightlines, and generate a customized BOQ (Bill of Quantities) within 48 business hours.
+        </p>
+<div class="space-y-space-sm pt-space-xs w-full">
+<div class="flex items-start gap-3 bg-surface-container-low p-space-sm rounded-xl">
+<span class="material-symbols-outlined text-primary-container text-[22px] shrink-0 mt-0.5">draw</span>
+<div>
+<div class="font-title-sm text-title-sm font-bold text-on-surface">Lane Cad &amp; Optical Blueprint Included</div>
+<div class="font-body-sm text-body-sm text-secondary">Get an exact 3D camera angle &amp; boom barrier positioning schematic for your entry points.</div>
+</div>
+</div>
+<div class="flex items-start gap-3 bg-surface-container-low p-space-sm rounded-xl">
+<span class="material-symbols-outlined text-tertiary text-[22px] shrink-0 mt-0.5">calculate</span>
+<div>
+<div class="font-title-sm text-title-sm font-bold text-on-surface">Tailored ROI &amp; Revenue Projection</div>
+<div class="font-body-sm text-body-sm text-secondary">Model the exact revenue recovery and attendant cost savings over 36 months.</div>
+</div>
+</div>
+</div>
+<div class="pt-space-xs font-body-sm text-body-sm text-secondary">
+          Prefer an immediate engineering discussion? Call <a class="text-primary font-bold hover:underline" href="tel:+18003698324">+1 (800) FOX-TECH</a> (Ext 4).
+        </div>
+</div>
+<!-- Right Form Component -->
+<div class="lg:col-span-7 bg-slate-surface p-space-lg md:p-space-xl rounded-xl shadow-lg">
+<form class="flex flex-col gap-space-md" onsubmit="event.preventDefault(); document.getElementById('audit-confirmation').classList.remove('hidden'); this.classList.add('hidden');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Facility Type -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="facility-type">Facility Classification *</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:outline-none" id="facility-type" required="">
+<option value="">Select Facility Type...</option>
+<option value="mall">Commercial Shopping Mall / Lifestyle Center</option>
+<option value="tech-park">Grade-A IT Park / Corporate Tech Campus</option>
+<option value="transit">Airport / Railway Transit Interchange</option>
+<option value="hospital">Hospital &amp; Healthcare Campus</option>
+<option value="residential">Gated Residential Complex</option>
+<option value="municipal">Municipal / Public City Parking Structure</option>
+</select>
+</div>
+<!-- Total Parking Bays -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="parking-bays">Total Parking Bays *</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:outline-none" id="parking-bays" required="">
+<option value="">Select Bay Range...</option>
+<option value="small">100 – 500 Bays</option>
+<option value="medium">500 – 2,000 Bays</option>
+<option value="large">2,000 – 5,000 Bays</option>
+<option value="enterprise">5,000 – 15,000+ Bays</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Number of Entry/Exit Lanes -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="lanes">Total Entry &amp; Exit Lanes *</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:outline-none" id="lanes" required="">
+<option value="2-4">2 to 4 Lanes (Standard Entrance/Exit)</option>
+<option value="5-8">5 to 8 Lanes (Multi-Plaza)</option>
+<option value="9-16">9 to 16 Lanes (High Capacity Hub)</option>
+<option value="16+">16+ Lanes (International Airport / Mega Mall)</option>
+</select>
+</div>
+<!-- Timeline -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="timeline">Target Deployment Timeline</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:outline-none" id="timeline">
+<option value="immediate">Immediate (&lt; 30 Days)</option>
+<option value="q1">Within 1 – 3 Months</option>
+<option value="planning">Budget Planning / Next Fiscal Year</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Contact Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="contact-name">Full Name *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:outline-none" id="contact-name" placeholder="e.g. Alex Mercer, Head of Facilities" required="" type="text"/>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="contact-email">Corporate Email *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:outline-none" id="contact-email" placeholder="alex.mercer@enterprise.com" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Phone Number -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="contact-phone">Phone Number *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:outline-none" id="contact-phone" placeholder="+1 (555) 000-0000" required="" type="tel"/>
+</div>
+<!-- Facility Location -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="location">Facility City &amp; Country *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:outline-none" id="location" placeholder="e.g. Chicago, IL, USA" required="" type="text"/>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-12 mt-space-xs rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold hover:bg-energy-orange-bright transition-all shadow-md flex items-center justify-center gap-2" type="submit">
+<span>Schedule Free Facility Site Audit &amp; Solution Architecture</span>
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</button>
+<p class="font-body-sm text-body-sm text-secondary text-center">
+            NDA protected. No commitment required. All engineering telemetry remains strictly confidential.
+          </p>
+</form>
+<!-- Dynamic Confirmation Notice (Hidden by Default) -->
+<div class="hidden p-space-xl flex flex-col items-center text-center gap-space-sm bg-surface-container-lowest rounded-xl" id="audit-confirmation">
+<div class="w-16 h-16 rounded-full bg-energy-orange-subtle flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[36px]">verified</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Audit Request Confirmed</h3>
+<p class="font-body-md text-body-md text-secondary max-w-md">
+            Thank you. A senior mobility systems architect from Foxvin Technologies has been assigned to your facility profile. You will receive an initial architecture review within 24 business hours.
+          </p>
+<div class="pt-space-xs">
+<button class="text-primary font-label-md text-label-md font-bold hover:underline" onclick="document.getElementById('audit-confirmation').classList.add('hidden'); document.querySelector('form').classList.remove('hidden');">
+              Submit another facility inquiry
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><?php include 'includes/footer.php'; ?></body></html>
+

@@ -50,8 +50,8 @@
     // Active link highlighting
     const currentPage = getCleanPageName();
 
-    // Highlight main nav
-    const navLinks = headerEl.querySelectorAll('nav a');
+    // Highlight main nav (top-level links and dropdown triggers)
+    const navLinks = headerEl.querySelectorAll('nav > a, nav > div > a');
     navLinks.forEach(link => {
       const href = link.getAttribute('href');
       const dataNav = link.getAttribute('data-nav');

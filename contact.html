@@ -118,7 +118,7 @@
           prepare an architectural overview.</p>
 
         <form id="contact-form" class="space-y-5"
-          action="https://formsubmit.co/sales@foxvintechnologies.com" method="POST">
+          action="https://formsubmit.co/eb6a08181d69cdf3789e2dfbc558b1ad" method="POST">
           <!-- FormSubmit Configuration -->
           <input type="hidden" name="_subject" value="New Consultation Request - Foxvin Technologies">
           <input type="hidden" name="_template" value="table">
@@ -180,9 +180,14 @@
             ✓ Thank you! Your consultation request has been sent to Foxvin Technologies. Our senior systems engineer will contact you within 24 business hours.
           </div>
 
+          <div id="activation-msg"
+            class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold text-center">
+            Almost ready! A one-time activation email has been sent to <strong>sales@foxvintechnologies.com</strong>. Please check that inbox (including Spam) and click <strong>Activate Form</strong> to enable email delivery.
+          </div>
+
           <div id="error-msg"
             class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold text-center">
-            Unable to send your request right now. Please email us directly at
+            <span id="error-msg-text">Unable to send your request right now.</span> Please email us directly at
             <a href="mailto:sales@foxvintechnologies.com" class="underline font-bold">sales@foxvintechnologies.com</a>.
           </div>
         </form>
@@ -201,38 +206,47 @@
       const submitBtn = document.getElementById('submit-btn');
       const submitBtnText = document.getElementById('submit-btn-text');
       const confirmationMsg = document.getElementById('confirmation-msg');
+      const activationMsg = document.getElementById('activation-msg');
       const errorMsg = document.getElementById('error-msg');
+      const errorMsgText = document.getElementById('error-msg-text');
 
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
 
         confirmationMsg.classList.add('hidden');
+        activationMsg.classList.add('hidden');
         errorMsg.classList.add('hidden');
         submitBtn.disabled = true;
         submitBtnText.textContent = 'Sending Request...';
 
         const formData = new FormData(form);
-        const payload = Object.fromEntries(formData.entries());
 
         try {
-          const response = await fetch('https://formsubmit.co/ajax/sales@foxvintechnologies.com', {
+          const response = await fetch('https://formsubmit.co/ajax/eb6a08181d69cdf3789e2dfbc558b1ad', {
             method: 'POST',
             headers: {
-              'Content-Type': 'application/json',
               'Accept': 'application/json'
             },
-            body: JSON.stringify(payload)
+            body: formData
           });
 
-          const result = await response.json();
-          if (response.ok && (result.success === 'true' || result.success === true)) {
+          const result = await response.json().catch(() => ({}));
+          const isSuccess = response.ok && (result.success === 'true' || result.success === true);
+
+          if (isSuccess) {
             confirmationMsg.classList.remove('hidden');
             form.reset();
+          } else if (result.message && /activat/i.test(result.message)) {
+            activationMsg.classList.remove('hidden');
           } else {
-            throw new Error(result.message || 'Submission failed');
+            errorMsgText.textContent = result.message
+              ? result.message + ' '
+              : 'Unable to send your request right now.';
+            errorMsg.classList.remove('hidden');
           }
         } catch (err) {
           console.error('Contact form submission error:', err);
+          errorMsgText.textContent = 'Unable to send your request right now.';
           errorMsg.classList.remove('hidden');
         } finally {
           submitBtn.disabled = false;

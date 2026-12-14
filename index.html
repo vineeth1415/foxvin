@@ -145,6 +145,18 @@
 
         </div>
 
+        <!-- Right Hero Interactive Particle Logo -->
+        <div class="lg:col-span-5 flex items-center justify-center relative">
+          <div class="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
+            <div
+              class="absolute inset-8 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <canvas id="hero-logo-particles"
+              class="relative z-10 w-full h-full cursor-pointer select-none"
+              aria-label="Foxvin Technologies Interactive Logo"></canvas>
+          </div>
+        </div>
+
         <!-- Right Hero Visual Card -->
         <!-- <div class="lg:col-span-5">
           <div
@@ -1291,6 +1303,170 @@
 
   <div id="site-footer"></div>
   <script src="assets/js/components.js"></script>
+
+  <!-- Hero Interactive Logo Particles Effect -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('hero-logo-particles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      const mouse = { x: -9999, y: -9999, radius: 85, active: false };
+      let particles = [];
+      let width = 0;
+      let height = 0;
+      let animationId = null;
+
+      const logoImg = new Image();
+      logoImg.src = 'assets/images/favicon.png';
+
+      function initParticles() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.round(rect.width);
+        height = Math.round(rect.height);
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Draw logo onto an offscreen canvas to sample pixels
+        const off = document.createElement('canvas');
+        off.width = width;
+        off.height = height;
+        const offCtx = off.getContext('2d', { willReadFrequently: true });
+
+        const padding = Math.round(Math.min(width, height) * 0.08);
+        const drawSize = Math.min(width, height) - padding * 2;
+        const offsetX = (width - drawSize) / 2;
+        const offsetY = (height - drawSize) / 2;
+
+        offCtx.clearRect(0, 0, width, height);
+        offCtx.drawImage(logoImg, offsetX, offsetY, drawSize, drawSize);
+
+        const imageData = offCtx.getImageData(0, 0, width, height).data;
+        particles = [];
+
+        const gap = width < 300 ? 5 : 6;
+        const baseRadius = gap * 0.44;
+
+        for (let y = 0; y < height; y += gap) {
+          for (let x = 0; x < width; x += gap) {
+            const idx = (y * width + x) * 4;
+            const alpha = imageData[idx + 3];
+            if (alpha > 100) {
+              const r = imageData[idx];
+              const g = imageData[idx + 1];
+              const b = imageData[idx + 2];
+              particles.push({
+                x: x,
+                y: y,
+                originX: x,
+                originY: y,
+                vx: 0,
+                vy: 0,
+                size: baseRadius,
+                color: `rgba(${r}, ${g}, ${b}, ${(alpha / 255).toFixed(2)})`
+              });
+            }
+          }
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        const radiusSq = mouse.radius * mouse.radius;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (mouse.active) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const distSq = dx * dx + dy * dy;
+
+            if (distSq < radiusSq && distSq > 0.01) {
+              const dist = Math.sqrt(distSq);
+              const force = (mouse.radius - dist) / mouse.radius;
+              const angle = Math.atan2(dy, dx);
+              const push = force * force * 14;
+              p.vx += Math.cos(angle) * push;
+              p.vy += Math.sin(angle) * push;
+            }
+          }
+
+          // Smooth spring return to original pixel position
+          p.vx += (p.originX - p.x) * 0.09;
+          p.vy += (p.originY - p.y) * 0.09;
+
+          // Friction / damping
+          p.vx *= 0.82;
+          p.vy *= 0.82;
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        animationId = requestAnimationFrame(animate);
+      }
+
+      function updatePointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = clientX - rect.left;
+        mouse.y = clientY - rect.top;
+        mouse.active = true;
+      }
+
+      canvas.addEventListener('mousemove', function (e) {
+        updatePointer(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('mouseleave', function () {
+        mouse.active = false;
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      canvas.addEventListener('touchstart', function (e) {
+        if (e.touches.length > 0) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', function (e) {
+        if (e.touches.length > 0) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchend', function () {
+        mouse.active = false;
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      logoImg.onload = function () {
+        initParticles();
+        if (!animationId) animate();
+      };
+
+      let resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          if (logoImg.complete) initParticles();
+        }, 150);
+      });
+    })();
+  </script>
 
 </body>
 

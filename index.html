@@ -80,6 +80,74 @@
     .animate-marquee:hover {
       animation-play-state: paused;
     }
+
+    /* 3D Perspective Card Effect (Aceternity-style for Core Capabilities) */
+    .capability-3d-wrapper {
+      perspective: 1000px;
+    }
+
+    .capability-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+      position: relative;
+    }
+
+    .capability-3d-card * {
+      transform-style: preserve-3d;
+    }
+
+    .capability-3d-card.is-hovered {
+      box-shadow: 0 25px 50px -12px rgba(255, 94, 0, 0.14), 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .capability-3d-item {
+      transition: transform 0.25s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.25s ease;
+    }
+
+    .capability-3d-card.is-hovered .capability-3d-pill {
+      box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Aceternity Card Hover Effect (Why Choose Foxvin) */
+    #why-foxvin-grid {
+      position: relative;
+    }
+
+    .why-hover-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 1.75rem;
+      background: linear-gradient(135deg, rgba(255, 94, 0, 0.16), rgba(251, 146, 60, 0.10));
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.2s ease;
+      will-change: transform, width, height, opacity;
+    }
+
+    .why-card-slot {
+      position: relative;
+      z-index: 10;
+      padding: 0.5rem;
+      display: flex;
+    }
+
+    .why-card-inner {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .why-card-slot:hover .why-card-inner {
+      border-color: rgba(255, 94, 0, 0.45);
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.1);
+    }
   </style>
 </head>
 
@@ -548,7 +616,7 @@
             <div class="lg:col-span-4">
               <div class="flex items-center gap-4">
                 <span
-                  class="text-4xl font-extrabold font-heading text-slate-300 group-hover:text-brand-orange transition-colors">06.</span>
+                  class="text-4xl font-extrabold font-heading text-slate-300 group-hover:text-brand-orange transition-colors">07.</span>
                 <h3 class="text-2xl font-bold text-slate-900 font-heading">Digital Marketing & Business Growth
                 </h3>
               </div>
@@ -598,50 +666,59 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div id="why-foxvin-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
+        <span class="why-hover-bg" aria-hidden="true"></span>
 
-        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
-          <div class="w-12 h-12 rounded-2xl bg-orange-100 text-brand-orange flex items-center justify-center mb-6">
-            <span class="material-symbols-outlined text-2xl">speed</span>
+        <div class="why-card-slot">
+          <div class="why-card-inner bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-brand-orange flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">speed</span>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Agile Sprint Delivery</h3>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              Bi-weekly interactive sprints and code drops. You see working software and hardware prototypes from sprint
+              one, with zero surprises.
+            </p>
           </div>
-          <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Agile Sprint Delivery</h3>
-          <p class="text-slate-600 text-xs leading-relaxed">
-            Bi-weekly interactive sprints and code drops. You see working software and hardware prototypes from sprint
-            one, with zero surprises.
-          </p>
         </div>
 
-        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6">
-            <span class="material-symbols-outlined text-2xl">military_tech</span>
+        <div class="why-card-slot">
+          <div class="why-card-inner bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">military_tech</span>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Expert-Led Development</h3>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              Our solutions are built by skilled technology professionals with expertise in modern frameworks, scalable
+              architectures, and industry best practices, ensuring reliable, secure, and future-ready digital products.
+            </p>
           </div>
-          <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Expert-Led Development</h3>
-          <p class="text-slate-600 text-xs leading-relaxed">
-            Our solutions are built by skilled technology professionals with expertise in modern frameworks, scalable
-            architectures, and industry best practices, ensuring reliable, secure, and future-ready digital products.
-          </p>
         </div>
 
-        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6">
-            <span class="material-symbols-outlined text-2xl">lock</span>
+        <div class="why-card-slot">
+          <div class="why-card-inner bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">lock</span>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">100% IP & Code Ownership</h3>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              You own all custom source code, schematics, and design assets completely upon completion. No vendor lock-in,
+              ever.
+            </p>
           </div>
-          <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">100% IP & Code Ownership</h3>
-          <p class="text-slate-600 text-xs leading-relaxed">
-            You own all custom source code, schematics, and design assets completely upon completion. No vendor lock-in,
-            ever.
-          </p>
         </div>
 
-        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
-          <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-6">
-            <span class="material-symbols-outlined text-2xl">support_agent</span>
+        <div class="why-card-slot">
+          <div class="why-card-inner bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-2xl">support_agent</span>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Dedicated SLA Support</h3>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              Guaranteed response times backed by strict service level agreements and 24/7 uptime monitoring across global
+              timezones.
+            </p>
           </div>
-          <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Dedicated SLA Support</h3>
-          <p class="text-slate-600 text-xs leading-relaxed">
-            Guaranteed response times backed by strict service level agreements and 24/7 uptime monitoring across global
-            timezones.
-          </p>
         </div>
 
       </div>
@@ -1510,6 +1587,112 @@
           }, 150);
         });
       })();
+  </script>
+
+  <!-- 3D Perspective Card Effect for Foxvin's Core Capabilities -->
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('#capabilities article');
+      if (!cards.length) return;
+
+      cards.forEach((card) => {
+        // Wrap each card in a perspective container (CardContainer)
+        const wrapper = document.createElement('div');
+        wrapper.className = 'capability-3d-wrapper';
+        card.parentNode.insertBefore(wrapper, card);
+        wrapper.appendChild(card);
+
+        card.classList.add('capability-3d-card');
+
+        // Assign floating Z-depths to inner elements (CardItem translateZ)
+        const zItems = [];
+        const addZItem = (el, z, extraClass) => {
+          if (!el) return;
+          el.classList.add('capability-3d-item');
+          if (extraClass) el.classList.add(extraClass);
+          el.dataset.translateZ = z;
+          zItems.push(el);
+        };
+
+        addZItem(card.querySelector('span.text-4xl'), 45);
+        addZItem(card.querySelector('h3'), 55);
+        addZItem(card.querySelector('p'), 35);
+        addZItem(card.querySelector('a'), 40);
+        card.querySelectorAll('span.rounded-full').forEach((pill) => {
+          addZItem(pill, 60, 'capability-3d-pill');
+        });
+
+        wrapper.addEventListener('mouseenter', () => {
+          card.classList.add('is-hovered');
+          zItems.forEach((el) => {
+            el.style.transform = `translateZ(${el.dataset.translateZ}px)`;
+          });
+        });
+
+        wrapper.addEventListener('mousemove', (e) => {
+          const rect = wrapper.getBoundingClientRect();
+          const xPct = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+          const yPct = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+
+          const maxTiltY = 7;
+          const maxTiltX = 9;
+          const rotateY = xPct * maxTiltY;
+          const rotateX = -yPct * maxTiltX;
+
+          card.style.transform = `rotateY(${rotateY.toFixed(2)}deg) rotateX(${rotateX.toFixed(2)}deg)`;
+        });
+
+        wrapper.addEventListener('mouseleave', () => {
+          card.classList.remove('is-hovered');
+          card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+          zItems.forEach((el) => {
+            el.style.transform = 'translateZ(0px)';
+          });
+        });
+      });
+    })();
+  </script>
+
+  <!-- Card Hover Effect (Aceternity-style gliding highlight) for Why Choose Foxvin -->
+  <script>
+    (function () {
+      const grid = document.getElementById('why-foxvin-grid');
+      if (!grid) return;
+
+      const hoverBg = grid.querySelector('.why-hover-bg');
+      const slots = grid.querySelectorAll('.why-card-slot');
+      if (!hoverBg || !slots.length) return;
+
+      let activeSlot = null;
+
+      function moveHighlight(slot) {
+        const gridRect = grid.getBoundingClientRect();
+        const slotRect = slot.getBoundingClientRect();
+        const x = slotRect.left - gridRect.left;
+        const y = slotRect.top - gridRect.top;
+
+        hoverBg.style.width = `${slotRect.width}px`;
+        hoverBg.style.height = `${slotRect.height}px`;
+        hoverBg.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        hoverBg.style.opacity = '1';
+      }
+
+      slots.forEach((slot) => {
+        slot.addEventListener('mouseenter', () => {
+          activeSlot = slot;
+          moveHighlight(slot);
+        });
+      });
+
+      grid.addEventListener('mouseleave', () => {
+        activeSlot = null;
+        hoverBg.style.opacity = '0';
+      });
+
+      window.addEventListener('resize', () => {
+        if (activeSlot) moveHighlight(activeSlot);
+      });
+    })();
   </script>
 
 </body>

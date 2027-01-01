@@ -27,9 +27,9 @@
         <ul class="space-y-2 text-xs">
           <li><a href="services.html" class="hover:text-white transition-colors">Website Development</a></li>
           <li><a href="services.html" class="hover:text-white transition-colors">Web Applications</a></li>
-          <li><a href="services.html" class="hover:text-white transition-colors">Mobile Engineering</a></li>
-          <li><a href="services.html" class="hover:text-white transition-colors">Cloud &amp; DevOps</a></li>
-          <li><a href="services.html" class="hover:text-white transition-colors">Microservices Architecture</a></li>
+          <li><a href="services.html" class="hover:text-white transition-colors">Mobile Applications</a></li>
+          <li><a href="services.html" class="hover:text-white transition-colors">AI &amp; Computer Vision</a></li>
+          <li><a href="services.html" class="hover:text-white transition-colors">connected IoT &amp; Hardware</a></li>
         </ul>
       </div>
 
@@ -43,7 +43,7 @@
           <li><a href="pay-and-park.html" class="hover:text-white transition-colors">Pay &amp; Park Mobility</a></li>
           <li><a href="index.html#product-erp" class="hover:text-white transition-colors">Ecommerce Seller ERP</a></li>
           <li><a href="index.html#product-residence" class="hover:text-white transition-colors">Residence Association ERP</a></li>
-          <li><a href="index.html#products" class="hover:text-white transition-colors">IoT Connected Gateways</a></li>
+          
         </ul>
       </div>
 
